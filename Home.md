@@ -46,6 +46,7 @@ print("pySEB is ready:", type(world).__name__)
 
 ## Documentation
 
+- [Build guides: portable, GiNaC, and SymPy](Build-Guides)
 - [Python usage and packaging](https://github.com/Tobionecenobi/pySEB/blob/main/docs/python.md)
 - [Symbolic backend architecture](https://github.com/Tobionecenobi/pySEB/blob/main/docs/symbolic-backends.md)
 - [Symbolic abstraction design](https://github.com/Tobionecenobi/pySEB/blob/main/docs/design/symbolic-abstraction.md)
