@@ -6,6 +6,13 @@
   - [Core Concepts](Core-Concepts)
   - [Naming and Linking](Naming-and-Linking)
   - [Scattering Quantities](Scattering-Quantities)
+- **User Guides**
+  - [Python User Guide](Python-User-Guide)
+  - [C++ User Guide](Cpp-User-Guide)
+- **Reference**
+  - [Python API](Python-API-Reference)
+  - [C++ API](Cpp-API-Reference)
+  - [Symbolic Backends](Symbolic-Backends)
 - **Build and Installation**
   - [Build Overview](Build-Guides)
   - [Linux](Building-on-Linux)
