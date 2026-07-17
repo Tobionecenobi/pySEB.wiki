@@ -100,7 +100,7 @@ Expected output is a two-value form-factor sequence.
 ## More Python documentation
 
 - [Python usage and packaging](https://github.com/Tobionecenobi/pySEB/blob/main/docs/python.md)
-- [Executable Quarto tutorial](https://github.com/Tobionecenobi/pySEB/blob/main/docs/tutorials/pyseb_tutorial.qmd)
+- [Executable Python and C++ tutorials](https://tobionecenobi.github.io/pySEB/tutorials/)
 - [Python smoke tests](https://github.com/Tobionecenobi/pySEB/tree/main/pyseb/tests/python)
 - [Numerical Subunits](Numerical-Subunits)
 - [PDB Structures](PDB-Structures)

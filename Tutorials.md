@@ -1,70 +1,33 @@
 # Tutorials
 
-These tutorials turn the API reference into complete modelling workflows. Each
-one starts with a physical model, constructs it in Python and C++, evaluates a
-scattering quantity, and explains how the names and links map to the structure.
-
-## Prerequisites
-
-- Complete the [build guide for your platform](Build-Guides).
-- Read [Core Concepts](Core-Concepts) if `World`, `GraphID`, structures, and
-  reference points are new to you.
-- Use C++14 for the C++ versions and Python 3.9–3.12 for the Python versions.
+The executable tutorials are published on the
+[pySEB documentation site](https://tobionecenobi.github.io/pySEB/tutorials/).
+Each page presents Python and C++ in parallel, displays generated output, and
+is rebuilt automatically from the maintained source.
 
 ## Recommended learning path
 
 | Tutorial | What you will learn | Level |
 | --- | --- | --- |
-| [Diblock copolymer](Tutorial-Diblock-Copolymer) | Add, link, name, evaluate, and plot a two-subunit model | Beginner |
-| [Sphere–polymer micelle](Tutorial-Micelle) | Distributed surface references and shared tags | Intermediate |
-| [Reusable nested structures](Tutorial-Nested-Structures) | Build a model once, instantiate it, and address nested paths | Intermediate |
-| [Parameter sweeps](Tutorial-Parameter-Sweeps) | Compare parameter sets over a logarithmic q grid | Intermediate |
-| [PDB cloud with an attached polymer](Tutorial-PDB-Polymer) | Parse coordinates and combine numerical and analytic scattering | Advanced |
+| [Diblock copolymer](https://tobionecenobi.github.io/pySEB/tutorials/diblock-copolymer.html) | Create an environment, install pySEB, add and link subunits, evaluate, and plot | Beginner |
+| [Sphere–polymer micelle](https://tobionecenobi.github.io/pySEB/tutorials/micelle.html) | Distributed surface references and shared tags | Intermediate |
+| [Reusable nested structures](https://tobionecenobi.github.io/pySEB/tutorials/nested-structures.html) | Reuse graphs and address nested reference paths | Intermediate |
+| [Parameter sweeps](https://tobionecenobi.github.io/pySEB/tutorials/parameter-sweeps.html) | Evaluate one graph with several parameter sets | Intermediate |
+| [PDB cloud with an attached polymer](https://tobionecenobi.github.io/pySEB/tutorials/pdb-polymer.html) | Combine coordinate-based numerical scattering with an analytic subunit | Advanced |
 
-## How to run the Python code
+Start with the diblock tutorial if pySEB is not installed. It includes commands
+for creating a Python virtual environment and running `pip install pyseb` on
+Linux, macOS, and Windows.
 
-Activate the environment in which pySEB is installed, save a tutorial block as
-`tutorial.py`, and run:
+## Extended guides
 
-```bash
-python tutorial.py
-```
+- [Python symbolic and numerical guide](https://tobionecenobi.github.io/pySEB/tutorials/pyseb_tutorial.html)
+- [Compiled C++ tutorial suite](https://tobionecenobi.github.io/pySEB/tutorials/cpp_tutorials.html)
 
-The plotting tutorial also uses Matplotlib, which is part of the standard
-Python installation described in the build guides.
+## Reference material
 
-## How to build the C++ code
-
-Save a C++ block as `tutorial.cpp` and link it to an installed pySEB build:
-
-```cmake
-cmake_minimum_required(VERSION 3.18)
-project(pyseb_tutorial LANGUAGES CXX)
-
-find_package(SEBSymbolic CONFIG REQUIRED)
-add_executable(tutorial tutorial.cpp)
-target_compile_features(tutorial PRIVATE cxx_std_14)
-target_link_libraries(tutorial PRIVATE SEB::seb SEB::symbolic)
-```
-
-Then configure and run the small consumer project:
-
-```bash
-cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/pyseb/install
-cmake --build build
-./build/tutorial
-```
-
-## Reading the results
-
-Normalized form factors approach one as `q` approaches zero. Parameter names
-are generated from a physical symbol and the subunit name or tag, such as
-`Rg_blockA` or `beta_arm`. Distances and q must use reciprocal units.
-
-## Related pages
-
-- [Python User Guide](Python-User-Guide)
-- [C++ User Guide](Cpp-User-Guide)
+- [Build and installation](Build-Guides)
+- [Core Concepts](Core-Concepts)
+- [Naming and Linking](Naming-and-Linking)
 - [Scattering Quantities](Scattering-Quantities)
 - [Subunit Catalogue](Subunit-Catalogue)
-- [Examples](Python-Examples)

@@ -13,11 +13,11 @@
   - [PDB Structures](PDB-Structures)
 - **Tutorials**
   - [Tutorial Overview](Tutorials)
-  - [Diblock Copolymer](Tutorial-Diblock-Copolymer)
-  - [Sphere–Polymer Micelle](Tutorial-Micelle)
-  - [Nested Structures](Tutorial-Nested-Structures)
-  - [Parameter Sweeps](Tutorial-Parameter-Sweeps)
-  - [PDB with a Polymer](Tutorial-PDB-Polymer)
+  - [Diblock Copolymer](https://tobionecenobi.github.io/pySEB/tutorials/diblock-copolymer.html)
+  - [Sphere–Polymer Micelle](https://tobionecenobi.github.io/pySEB/tutorials/micelle.html)
+  - [Nested Structures](https://tobionecenobi.github.io/pySEB/tutorials/nested-structures.html)
+  - [Parameter Sweeps](https://tobionecenobi.github.io/pySEB/tutorials/parameter-sweeps.html)
+  - [PDB with a Polymer](https://tobionecenobi.github.io/pySEB/tutorials/pdb-polymer.html)
 - **Reference**
   - [Subunit Catalogue](Subunit-Catalogue)
   - [Python API](Python-API-Reference)
