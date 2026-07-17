@@ -1,23 +1,25 @@
-# Welcome to the pySEB Wiki
+# pySEB Documentation
 
 **pySEB** is the Python interface to the Scattering Equation Builder (SEB), a
-library for constructing complex structures from reusable subunits and deriving
-their small-angle scattering expressions symbolically.
+C++ library for constructing composite structures from reusable subunits and
+deriving their small-angle-scattering expressions.
 
-## What pySEB does
+The library supports a portable C++ symbolic backend, optional GiNaC support,
+and conversion to native SymPy expressions in Python.
 
-- Builds composite structures from polymers, rods, spheres, cylinders, shells,
-  disks, and other supported subunits.
-- Links subunits through named reference points.
-- Derives symbolic form factors, amplitudes, and related scattering quantities.
-- Exposes results as native SymPy expressions for symbolic manipulation and
-  numerical evaluation in Python.
-- Retains an optional GiNaC backend for established C++ workflows.
+## Start here
 
-## Quick start from source
+| I want to... | Go to |
+| --- | --- |
+| Build my first two-subunit model | [Getting Started](Getting-Started) |
+| Understand worlds, graphs, subunits, and parameters | [Core Concepts](Core-Concepts) |
+| Learn names, tags, paths, and reference-point syntax | [Naming and Linking](Naming-and-Linking) |
+| Understand form factors, amplitudes, and phase factors | [Scattering Quantities](Scattering-Quantities) |
+| Install or build pySEB | [Build Guides](Build-Guides) |
+| Find working Python programs | [Python Examples](Python-Examples) |
+| Find working C++ programs | [C++ Examples](Cpp-Examples) |
 
-pySEB is currently under active development. To install the latest source in an
-editable Python environment:
+## Install from source
 
 ```bash
 git clone https://github.com/Tobionecenobi/pySEB.git
@@ -35,26 +37,34 @@ import pyseb
 
 world = pyseb.World()
 print("pySEB is ready:", type(world).__name__)
+print("Available backends:", pyseb.available_backends())
 ```
 
-## Examples
+Expected output includes `World` and the `portable` and `sympy` backends.
 
-- [Python examples](Python-Examples) — SymPy export, numerical evaluation,
-  nested structures, micelles, Debye sphere clouds, and PDB-based models.
-- [C++ examples](Cpp-Examples) — structure construction, expression handling,
-  output formats, exception handling, and validation programs.
+## What pySEB can model
 
-## Documentation
+- Polymers, rods, circles, disks, spheres, cylinders, and spherical shells.
+- Structures assembled by connecting named or distributed reference points.
+- Reusable and nested substructures such as stars, micelles, and dendrimers.
+- Symbolic form factors, amplitudes, phase factors, and size quantities.
+- Numerical Debye sphere clouds and PDB-derived atom clouds.
 
-- [Build guides: portable, GiNaC, and SymPy](Build-Guides)
-- [Python usage and packaging](https://github.com/Tobionecenobi/pySEB/blob/main/docs/python.md)
-- [Symbolic backend architecture](https://github.com/Tobionecenobi/pySEB/blob/main/docs/symbolic-backends.md)
-- [Symbolic abstraction design](https://github.com/Tobionecenobi/pySEB/blob/main/docs/design/symbolic-abstraction.md)
-- [Project README](https://github.com/Tobionecenobi/pySEB#readme)
+## Build and examples
 
-## Contributing and support
+- [Build overview](Build-Guides)
+- [Linux build guide](Building-on-Linux)
+- [macOS build guide](Building-on-macOS)
+- [Windows build guide](Building-on-Windows)
+- [Python examples](Python-Examples)
+- [C++ examples](Cpp-Examples)
 
-Bug reports, questions, and suggestions are welcome in the
-[issue tracker](https://github.com/Tobionecenobi/pySEB/issues). Before proposing
-a change, please check the existing issues and current development notes in the
-[repository](https://github.com/Tobionecenobi/pySEB).
+## Project and support
+
+- [Source repository](https://github.com/Tobionecenobi/pySEB)
+- [Issue tracker](https://github.com/Tobionecenobi/pySEB/issues)
+- [Python documentation in the repository](https://github.com/Tobionecenobi/pySEB/blob/main/docs/python.md)
+- [Symbolic backend design](https://github.com/Tobionecenobi/pySEB/blob/main/docs/symbolic-backends.md)
+
+pySEB is under active development. Bug reports, questions, documentation
+improvements, and validated new subunits are welcome.

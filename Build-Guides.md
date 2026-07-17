@@ -1,348 +1,84 @@
 # Build Guides
 
-pySEB supports two C++ symbolic backends and a Python-facing SymPy adapter.
-Choose the path that matches how you plan to use the project:
+pySEB has three user-facing symbolic paths. Choose the backend and operating
+system that match your workflow.
 
-| Path | Language | Best for | Extra symbolic dependency |
+## Backend comparison
+
+| Path | Language | Use it for | Required symbolic dependency |
 | --- | --- | --- | --- |
-| Portable | C++ | Lightweight, dependency-minimal C++ builds | None beyond GSL |
-| GiNaC | C++ | Native C++ algebra, series expansion, and GiNaC output | GiNaC and CLN |
-| SymPy | Python | Python workflows, simplification, plotting, and numerical evaluation | SymPy |
+| Portable | C++ | Expression construction, substitution, numeric evaluation, and Python-compatible export | None beyond GSL |
+| GiNaC | C++ | Native C++ symbolic algebra, series operations, and GiNaC output | GiNaC and CLN |
+| SymPy | Python | Simplification, manipulation, numerical arrays, plotting, and code generation | SymPy |
 
-The portable backend is always part of `seb-symbolic`. A GiNaC-enabled build
-contains both `portable` and `ginac`. The Python `sympy` adapter selects the
-portable C++ backend and converts its expressions into real `sympy.Expr`
-objects; there is no separate `sympy` CMake backend.
+The portable backend is always compiled into `seb-symbolic`. Enabling GiNaC
+adds `ginac` without removing `portable`. The Python `sympy` adapter uses the
+portable C++ backend and converts the result into a real `sympy.Expr`; there is
+no separate SymPy CMake backend.
 
-## Platform support
-
-Linux is the primary development platform for the C++ core and the GiNaC test
-suite. Packaging CI builds Python wheels for Linux x86_64, Windows AMD64,
-macOS Intel, and macOS Apple Silicon.
-
-Choose the detailed guide for your operating system:
+## Choose your platform
 
 - [Building on Linux](Building-on-Linux)
 - [Building on macOS](Building-on-macOS)
 - [Building on Windows](Building-on-Windows)
 
-## Get the source
+Each platform page contains copyable commands for portable C++, GiNaC, and
+Python/SymPy builds.
 
-All three paths start from the same checkout:
+## Common source checkout
 
 ```bash
 git clone https://github.com/Tobionecenobi/pySEB.git
 cd pySEB
 ```
 
-Use a different build directory for each configuration. Reusing a CMake build
-directory after changing backend options can leave stale cached settings.
+Use a separate build directory for every configuration:
 
-## Portable C++ build
+| Configuration | Build directory | Shortcut |
+| --- | --- | --- |
+| Portable C++ | `build-core` | `make core` |
+| GiNaC C++ | `build-ninja-ginac` | `make ginac` |
+| Python extension | `build-python` | `make python` |
+| C++ tests | `Tests/build-ninja` | `make tests` |
 
-### Prerequisites
+## Backend selection
 
-- A C++14 compiler
-- CMake 3.18 or newer
-- Ninja
-- GNU Scientific Library (GSL)
-
-Ubuntu or Debian:
-
-```bash
-sudo apt update
-sudo apt install -y build-essential cmake ninja-build libgsl-dev pkg-config
-```
-
-macOS with Homebrew:
-
-```bash
-brew install cmake ninja gsl
-```
-
-The macOS dependency notes build on earlier installation work by Andreas Haar
-Larsen and Caolan Browne.
-
-On Windows, the simplest supported route is an Ubuntu environment under WSL
-using the commands above. A native Windows build needs a C++ build environment
-and GSL, such as the Visual Studio C++ tools with a vcpkg GSL installation. See
-the platform-support note above for the community MSYS2 route.
-
-### Configure and build
-
-```bash
-cmake -S . -B build-core -G Ninja \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DBUILD_PYTHON=OFF \
-  -DSEB_ENABLE_GINAC_BACKEND=OFF
-cmake --build build-core --target seb seb-symbolic
-```
-
-The equivalent repository shortcut is:
-
-```bash
-make core
-```
-
-The completed build contains `libseb` and `libseb-symbolic` in `build-core/`.
-To install them under a project-local prefix:
-
-```bash
-cmake --install build-core --prefix "$PWD/install-portable"
-```
-
-An installed CMake consumer can then use:
-
-```cmake
-find_package(SEBSymbolic CONFIG REQUIRED)
-target_link_libraries(my_app PRIVATE SEB::seb SEB::symbolic)
-```
-
-Select the portable backend in C++ with:
+Portable C++:
 
 ```cpp
 #include <Symbolic.hpp>
-#include <stdexcept>
 
 sebsym::initialize();
-if (!sebsym::set_backend("portable")) {
-    throw std::runtime_error("portable backend is unavailable");
-}
+sebsym::set_backend("portable");
 ```
 
-## GiNaC C++ build
-
-Use this configuration when C++ code needs GiNaC's native symbolic algebra,
-series support, or GiNaC-specific printers. The portable backend remains
-available in the same build.
-
-### Prerequisites
-
-Install the portable prerequisites plus GiNaC and CLN.
-
-Ubuntu or Debian:
-
-```bash
-sudo apt update
-sudo apt install -y build-essential cmake ninja-build pkg-config \
-  libgsl-dev libcln-dev libginac-dev
-```
-
-macOS with Homebrew:
-
-```bash
-brew install cmake ninja gsl cln ginac
-```
-
-### Configure and build
-
-```bash
-cmake -S . -B build-ninja-ginac -G Ninja \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DBUILD_PYTHON=OFF \
-  -DSEB_ENABLE_GINAC_BACKEND=ON
-cmake --build build-ninja-ginac
-```
-
-The equivalent shortcut is:
-
-```bash
-make ginac
-```
-
-On macOS, if CMake cannot find a Homebrew dependency, supply its prefix:
-
-```bash
-cmake -S . -B build-ninja-ginac -G Ninja \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DBUILD_PYTHON=OFF \
-  -DSEB_ENABLE_GINAC_BACKEND=ON \
-  -DCMAKE_PREFIX_PATH="$(brew --prefix)"
-cmake --build build-ninja-ginac
-```
-
-Select GiNaC at runtime:
+GiNaC C++ in a GiNaC-enabled build:
 
 ```cpp
 #include <Symbolic.hpp>
-#include <stdexcept>
 
 sebsym::initialize();
-if (!sebsym::set_backend("ginac")) {
-    throw std::runtime_error("this build does not include GiNaC");
-}
+sebsym::set_backend("ginac");
 ```
 
-### Run the C++ tests
+Python with SymPy conversion:
 
-The test build also needs GoogleTest. On Ubuntu or Debian:
-
-```bash
-sudo apt install -y libgtest-dev
-cmake -S Tests -B Tests/build-ninja -G Ninja \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DSEB_BUILD_DIR="$PWD/build-ninja-ginac"
-cmake --build Tests/build-ninja
-ctest --test-dir Tests/build-ninja --output-on-failure
-```
-
-The `make tests` shortcut performs the GiNaC build and these test steps.
-
-## Python and SymPy build
-
-The Python package builds a pybind11 extension around the portable C++ core.
-SymPy, NumPy, and Matplotlib are installed as Python dependencies. GiNaC is not
-needed for the default Python build.
-
-### Prerequisites
-
-- Python 3.9 or newer, including virtual-environment and development support
-- A C++ compiler
-- CMake 3.18 or newer
-- GSL
-
-Ubuntu or Debian:
-
-```bash
-sudo apt update
-sudo apt install -y build-essential cmake ninja-build libgsl-dev \
-  python3-dev python3-venv
-```
-
-macOS with Homebrew:
-
-```bash
-brew install python cmake ninja gsl
-```
-
-### Editable source installation
-
-From the repository root:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip setuptools wheel
-python -m pip install -e .
-```
-
-On Windows PowerShell, activate the environment with
-`.venv\Scripts\Activate.ps1` instead of `source .venv/bin/activate`.
-
-Verify the extension and SymPy conversion:
-
-```bash
-python - <<'PY'
+```python
 import pyseb
-import sympy
 
-print("Available backends:", pyseb.available_backends())
 pyseb.set_backend("sympy")
 x = pyseb.symbol("x")
-expr = pyseb.sin(x) + x * x
-sympy_expr = pyseb.to_sympy(expr)
-print("Converted type:", type(sympy_expr).__name__)
-print("Value at x=1:", sympy_expr.subs({"x": 1}).evalf())
-PY
+expression = pyseb.to_sympy(pyseb.sin(x) + x * x)
 ```
 
-### Developer build without installation
+## Verify a build
 
-To build the extension directly:
+For C++, a successful build produces `libseb` and `libseb-symbolic` in the
+selected build directory. For Python:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip setuptools wheel pybind11 \
-  numpy matplotlib "sympy>=1.12"
-cmake -S . -B build-python -G Ninja \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DBUILD_PYTHON=ON \
-  -DSEB_ENABLE_GINAC_BACKEND=OFF \
-  -DPython_EXECUTABLE="$(command -v python)"
-cmake --build build-python
+python -c "import pyseb; print(pyseb.available_backends())"
 ```
 
-Run Python against the directly built extension:
-
-```bash
-PYTHONPATH="$PWD/build-python/pyseb:$PWD" \
-  python -c "import pyseb; print(pyseb.available_backends())"
-```
-
-Run the Python smoke tests:
-
-```bash
-PYTHONPATH="$PWD/build-python/pyseb:$PWD" \
-  python -m unittest discover -s pyseb/tests/python
-```
-
-The shorter `make python` command configures and builds the same default Python
-configuration in `build-python/`.
-
-## Troubleshooting
-
-### CMake cannot find GSL
-
-Confirm that the development package, not only the runtime library, is
-installed. On macOS, try configuring with:
-
-```bash
--DCMAKE_PREFIX_PATH="$(brew --prefix)"
-```
-
-For native Windows builds using vcpkg, pass the vcpkg CMake toolchain file and
-the same target triplet used to install GSL.
-
-### CMake cannot find GiNaC or CLN
-
-Check that the packages are visible to `pkg-config`:
-
-```bash
-pkg-config --modversion ginac
-pkg-config --modversion cln
-```
-
-If they are installed under a custom prefix, add that prefix through
-`-DCMAKE_PREFIX_PATH=/path/to/prefix` when configuring.
-
-### Building CLN and GiNaC from source
-
-Prefer distribution or Homebrew packages when possible. If GiNaC is not
-available from your package manager, the SEB wiki has a
-[manual CLN and GiNaC dependency guide](https://github.com/Tobionecenobi/SEB/wiki/Installing-SEB:-Guide-for-GiNaC-and-GSL-Dependencies).
-It covers building CLN first, then GiNaC, and recommends running each upstream
-test suite before installation. Also read the `INSTALL` files shipped with the
-exact CLN and GiNaC versions you download.
-
-Install both libraries under the same prefix and give that prefix to pySEB:
-
-```bash
-cmake -S . -B build-ninja-ginac -G Ninja \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DBUILD_PYTHON=OFF \
-  -DSEB_ENABLE_GINAC_BACKEND=ON \
-  -DCMAKE_PREFIX_PATH=/path/to/dependency/prefix
-cmake --build build-ninja-ginac
-```
-
-### Python imports the package but not `_pyseb`
-
-For normal use, activate the same virtual environment in which
-`python -m pip install -e .` completed. For a direct CMake developer build, set
-`PYTHONPATH` exactly as shown above so Python can see both the package and the
-compiled extension.
-
-### Changing backend options
-
-Configure into a new directory (`build-core`, `build-ninja-ginac`, or
-`build-python`) instead of changing flags in an existing build tree.
-
-## Related documentation
-
-- [Symbolic backend architecture](https://github.com/Tobionecenobi/pySEB/blob/main/docs/symbolic-backends.md)
-- [Python usage and packaging](https://github.com/Tobionecenobi/pySEB/blob/main/docs/python.md)
-- [C++ examples](Cpp-Examples)
-- [Python examples](Python-Examples)
-- [Community guide: compiling SEB on Windows with MSYS2](https://lag-science.com/sebonwindows.html)
-- [Manual GiNaC and GSL dependency guide](https://github.com/Tobionecenobi/SEB/wiki/Installing-SEB:-Guide-for-GiNaC-and-GSL-Dependencies)
+Continue with [Getting Started](Getting-Started) or browse the
+[Python](Python-Examples) and [C++](Cpp-Examples) examples.
