@@ -4,6 +4,22 @@ The maintained Python examples are distributed with the pySEB source under
 [`pyseb/examples/python/`](https://github.com/Tobionecenobi/pySEB/tree/main/pyseb/examples/python).
 They cover symbolic and numerical scattering workflows using the Python API.
 
+## Choose an example by task
+
+| Task | Start with |
+| --- | --- |
+| First symbolic structure | `sympy_example.py` |
+| Numeric q evaluation | `diblock_evaluation.py` |
+| Reusable nested structures | `nested_structures.py` |
+| Surface-grafted polymers | `micelle_evaluation.py` |
+| Published star-chain geometry | `figure13_star_chain.py` |
+| Direct symbolic expressions | `symbolic_backend.py` |
+| Portable/GiNaC comparison | `backend_simplification_comparison.py` |
+| Symbolic orientational integrals | `symbolic_integral.py` |
+| Numerical coordinates | `debye_sphere_cloud.py` |
+| PDB import | `crambin_form_factor.py` |
+| Mixed PDB and analytic model | `crambin_polymer_form_factor.py` |
+
 ## Run an example
 
 Install pySEB from source in a virtual environment:
@@ -49,11 +65,42 @@ python -m pip install scipy
 The Crambin examples need network access to download the official 1CRN PDB
 file. They verify its checksum and remove the temporary download after use.
 
+## Representative example
+
+This minimal example builds and evaluates a sphere-polymer micelle:
+
+```python
+import pyseb
+
+world = pyseb.World()
+graph = world.Add("SolidSphere", "core")
+for index in range(3):
+    world.Link(
+        "GaussianPolymer",
+        f"arm{index}.end1",
+        f"core.surface#site{index}",
+        "arm",
+    )
+world.Add(graph, "micelle")
+
+parameters = {
+    "beta_core": 1.0,
+    "R_core": 30.0,
+    "beta_arm": 0.25,
+    "Rg_arm": 12.0,
+}
+print(world.EvaluateFormFactor("micelle", parameters, [0.01, 0.1]))
+```
+
+Expected output is a two-value form-factor sequence.
+
 ## More Python documentation
 
 - [Python usage and packaging](https://github.com/Tobionecenobi/pySEB/blob/main/docs/python.md)
 - [Executable Quarto tutorial](https://github.com/Tobionecenobi/pySEB/blob/main/docs/tutorials/pyseb_tutorial.qmd)
 - [Python smoke tests](https://github.com/Tobionecenobi/pySEB/tree/main/pyseb/tests/python)
+- [Numerical Subunits](Numerical-Subunits)
+- [PDB Structures](PDB-Structures)
 
 Older Python scripts also remain in the top-level
 [`Examples/`](https://github.com/Tobionecenobi/pySEB/tree/main/Examples)

@@ -9,6 +9,8 @@
 - **User Guides**
   - [Python User Guide](Python-User-Guide)
   - [C++ User Guide](Cpp-User-Guide)
+  - [Numerical Subunits](Numerical-Subunits)
+  - [PDB Structures](PDB-Structures)
 - **Reference**
   - [Subunit Catalogue](Subunit-Catalogue)
   - [Python API](Python-API-Reference)

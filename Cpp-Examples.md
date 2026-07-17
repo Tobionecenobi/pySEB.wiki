@@ -6,6 +6,20 @@ implemented subunits.
 
 [Browse all C++ example sources](https://github.com/Tobionecenobi/pySEB/tree/main/Examples)
 
+## Choose an example by task
+
+| Task | Start with |
+| --- | --- |
+| Link rods end to end | `Chain_Rod_end-to-end.cpp` |
+| Construct a star or micelle | `Star.cpp` or `Micelle.cpp` |
+| Build reusable branched structures | `Dendrimer.cpp` |
+| Reproduce a published star chain | `DiBlockStarChain.cpp` |
+| Evaluate q values | `Evaluating.cpp` |
+| Export expression formats | `Output.cpp` |
+| Handle user errors | `Exceptions.cpp` |
+| Use symbolic subunits | `TriBlockSymbolic.cpp` |
+| Validate analytic subunits | `Validation_*.cpp` |
+
 ## Structure construction
 
 | Example | Description |
@@ -60,3 +74,33 @@ standalone targets in the top-level CMake build.
 
 See the [project README](https://github.com/Tobionecenobi/pySEB#readme) for
 platform requirements and the current build commands.
+
+## Representative example
+
+```cpp
+#include <iostream>
+#include "SEB.hpp"
+#include "Symbolic.hpp"
+
+int main()
+{
+    sebsym::initialize();
+    sebsym::set_backend("portable");
+
+    World world("example");
+    GraphID graph = world.Add("Point", "center");
+    world.Link("GaussianPolymer", "arm1.end1", "center.point", "arm");
+    world.Link("GaussianPolymer", "arm2.end1", "center.point", "arm");
+    world.Add(graph, "star");
+
+    std::cout << world.FormFactor("star") << '\n';
+}
+```
+
+The program prints the symbolic normalized form factor for a two-arm star.
+
+## Related guides
+
+- [C++ User Guide](Cpp-User-Guide)
+- [Subunit Catalogue](Subunit-Catalogue)
+- [Testing and validation sources](https://github.com/Tobionecenobi/pySEB/tree/main/Tests)
