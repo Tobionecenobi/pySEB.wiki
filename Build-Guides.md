@@ -17,17 +17,15 @@ objects; there is no separate `sympy` CMake backend.
 ## Platform support
 
 Linux is the primary development platform for the C++ core and the GiNaC test
-suite. Packaging CI also builds Python wheels for Linux x86_64, Windows AMD64,
-macOS Intel, and macOS Apple Silicon, but native C++ use on Windows and macOS is
-less extensively exercised than Linux.
+suite. Packaging CI builds Python wheels for Linux x86_64, Windows AMD64,
+macOS Intel, and macOS Apple Silicon.
 
 For Windows C++ development, WSL with Ubuntu is the recommended starting point;
 use the Ubuntu commands on this page inside WSL. Native Windows users may also
 find Lau Blom Grøndahl's
 [community MSYS2 guide](https://lag-science.com/sebonwindows.html) helpful for
-installing GSL, CLN, and GiNaC. That guide targets the older `SEB` repository
-and Makefile, so use its dependency setup as background and return to the
-current pySEB CMake commands below for the actual build.
+installing GSL, CLN, and GiNaC. After installing the dependencies, use the
+current pySEB CMake commands below to configure the project.
 
 ## Get the source
 
@@ -312,7 +310,7 @@ If they are installed under a custom prefix, add that prefix through
 ### Building CLN and GiNaC from source
 
 Prefer distribution or Homebrew packages when possible. If GiNaC is not
-available from your package manager, the older SEB wiki has a
+available from your package manager, the SEB wiki has a
 [manual CLN and GiNaC dependency guide](https://github.com/Tobionecenobi/SEB/wiki/Installing-SEB:-Guide-for-GiNaC-and-GSL-Dependencies).
 It covers building CLN first, then GiNaC, and recommends running each upstream
 test suite before installation. Also read the `INSTALL` files shipped with the
@@ -328,12 +326,6 @@ cmake -S . -B build-ninja-ginac -G Ninja \
   -DCMAKE_PREFIX_PATH=/path/to/dependency/prefix
 cmake --build build-ninja-ginac
 ```
-
-The historical guides may mention C++11, cloning the old `SEB` repository,
-modifying an `INC` or `LIB` line in its Makefile, or hard-coding a versioned
-Homebrew Cellar path. Current pySEB requires C++14, and those old build steps do
-**not** apply. Clone the `pySEB` repository and let CMake locate the dependencies
-through `CMAKE_PREFIX_PATH`.
 
 ### Python imports the package but not `_pyseb`
 
@@ -353,5 +345,5 @@ Configure into a new directory (`build-core`, `build-ninja-ginac`, or
 - [Python usage and packaging](https://github.com/Tobionecenobi/pySEB/blob/main/docs/python.md)
 - [C++ examples](Cpp-Examples)
 - [Python examples](Python-Examples)
-- [Community guide: compiling legacy SEB on Windows with MSYS2](https://lag-science.com/sebonwindows.html)
-- [Historical manual GiNaC and GSL dependency guide](https://github.com/Tobionecenobi/SEB/wiki/Installing-SEB:-Guide-for-GiNaC-and-GSL-Dependencies)
+- [Community guide: compiling SEB on Windows with MSYS2](https://lag-science.com/sebonwindows.html)
+- [Manual GiNaC and GSL dependency guide](https://github.com/Tobionecenobi/SEB/wiki/Installing-SEB:-Guide-for-GiNaC-and-GSL-Dependencies)
