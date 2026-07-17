@@ -3,6 +3,38 @@
 pySEB has three user-facing symbolic paths. Choose the backend and operating
 system that match your workflow.
 
+## Install the Python package
+
+For the standard Python interface, create an isolated environment and install
+the package from PyPI. On Linux or macOS:
+
+```bash
+python3 -m venv .venv-pyseb
+source .venv-pyseb/bin/activate
+python -m pip install --upgrade pip
+python -m pip install pyseb
+```
+
+On Windows PowerShell:
+
+```powershell
+py -3 -m venv .venv-pyseb
+.venv-pyseb\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install pyseb
+```
+
+Verify the installation:
+
+```bash
+python -c "import pyseb; print(type(pyseb.World()).__name__); print(pyseb.available_backends())"
+```
+
+The output includes `World` and a backend list containing `portable` and
+`sympy`. Keep the environment activated while running the Python tutorials and
+examples. The source-build sections below are for C++, GiNaC, editable Python
+installations, and development work.
+
 ## Backend comparison
 
 | Path | Language | Use it for | Required symbolic dependency |
@@ -71,7 +103,7 @@ x = pyseb.symbol("x")
 expression = pyseb.to_sympy(pyseb.sin(x) + x * x)
 ```
 
-## Verify a build
+## Verify a source build
 
 For C++, a successful build produces `libseb` and `libseb-symbolic` in the
 selected build directory. For Python:

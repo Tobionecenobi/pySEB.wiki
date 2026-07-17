@@ -6,7 +6,9 @@ the scattering-vector magnitude `q`.
 
 ## Prerequisites
 
-- A completed [platform build](Build-Guides).
+- Python users: an activated environment containing
+  `python -m pip install pyseb`.
+- C++ users: a completed [platform build](Build-Guides).
 - Basic familiarity with Python or C++.
 
 The model is:

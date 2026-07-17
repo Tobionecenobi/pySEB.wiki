@@ -23,18 +23,27 @@ and conversion to native SymPy expressions in Python.
 | Cite SEB or read the theory | [Publications and Citation](Publications-and-Citation) |
 | Diagnose a problem | [Troubleshooting and FAQ](Troubleshooting-and-FAQ) |
 
-## Install from source
+## Install with pip
+
+Create and activate a Python environment on Linux or macOS:
 
 ```bash
-git clone https://github.com/Tobionecenobi/pySEB.git
-cd pySEB
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv .venv-pyseb
+source .venv-pyseb/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -e .
+python -m pip install pyseb
 ```
 
-Confirm the installation:
+On Windows PowerShell:
+
+```powershell
+py -3 -m venv .venv-pyseb
+.venv-pyseb\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install pyseb
+```
+
+Confirm the installation from the activated environment:
 
 ```python
 import pyseb
@@ -45,6 +54,8 @@ print("Available backends:", pyseb.available_backends())
 ```
 
 Expected output includes `World` and the `portable` and `sympy` backends.
+For C++, GiNaC, editable Python installations, and development builds, use the
+[Build Guides](Build-Guides).
 
 ## What pySEB can model
 
