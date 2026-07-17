@@ -4,6 +4,9 @@ The repository contains C++ programs demonstrating how to construct SEB
 structures, derive scattering expressions, evaluate them, and validate the
 implemented subunits.
 
+For step-by-step models using the current portable interface, start with the
+[Tutorial Overview](Tutorials).
+
 [Browse all C++ example sources](https://github.com/Tobionecenobi/pySEB/tree/main/Examples)
 
 ## Choose an example by task

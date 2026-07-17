@@ -11,6 +11,13 @@
   - [C++ User Guide](Cpp-User-Guide)
   - [Numerical Subunits](Numerical-Subunits)
   - [PDB Structures](PDB-Structures)
+- **Tutorials**
+  - [Tutorial Overview](Tutorials)
+  - [Diblock Copolymer](Tutorial-Diblock-Copolymer)
+  - [Sphere–Polymer Micelle](Tutorial-Micelle)
+  - [Nested Structures](Tutorial-Nested-Structures)
+  - [Parameter Sweeps](Tutorial-Parameter-Sweeps)
+  - [PDB with a Polymer](Tutorial-PDB-Polymer)
 - **Reference**
   - [Subunit Catalogue](Subunit-Catalogue)
   - [Python API](Python-API-Reference)

@@ -12,6 +12,7 @@ and conversion to native SymPy expressions in Python.
 | I want to... | Go to |
 | --- | --- |
 | Build my first two-subunit model | [Getting Started](Getting-Started) |
+| Follow task-based model tutorials | [Tutorial Overview](Tutorials) |
 | Understand worlds, graphs, subunits, and parameters | [Core Concepts](Core-Concepts) |
 | Learn names, tags, paths, and reference-point syntax | [Naming and Linking](Naming-and-Linking) |
 | Understand form factors, amplitudes, and phase factors | [Scattering Quantities](Scattering-Quantities) |
@@ -59,6 +60,7 @@ Expected output includes `World` and the `portable` and `sympy` backends.
 - [Linux build guide](Building-on-Linux)
 - [macOS build guide](Building-on-macOS)
 - [Windows build guide](Building-on-Windows)
+- [Task-based tutorials](Tutorials)
 - [Python examples](Python-Examples)
 - [C++ examples](Cpp-Examples)
 

@@ -4,6 +4,9 @@ The maintained Python examples are distributed with the pySEB source under
 [`pyseb/examples/python/`](https://github.com/Tobionecenobi/pySEB/tree/main/pyseb/examples/python).
 They cover symbolic and numerical scattering workflows using the Python API.
 
+For guided explanations that build these models step by step, start with the
+[Tutorial Overview](Tutorials).
+
 ## Choose an example by task
 
 | Task | Start with |
