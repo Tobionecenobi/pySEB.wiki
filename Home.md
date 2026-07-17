@@ -37,12 +37,18 @@ world = pyseb.World()
 print("pySEB is ready:", type(world).__name__)
 ```
 
+## Examples
+
+- [Python examples](Python-Examples) — SymPy export, numerical evaluation,
+  nested structures, micelles, Debye sphere clouds, and PDB-based models.
+- [C++ examples](Cpp-Examples) — structure construction, expression handling,
+  output formats, exception handling, and validation programs.
+
 ## Documentation
 
 - [Python usage and packaging](https://github.com/Tobionecenobi/pySEB/blob/main/docs/python.md)
 - [Symbolic backend architecture](https://github.com/Tobionecenobi/pySEB/blob/main/docs/symbolic-backends.md)
 - [Symbolic abstraction design](https://github.com/Tobionecenobi/pySEB/blob/main/docs/design/symbolic-abstraction.md)
-- [Examples](https://github.com/Tobionecenobi/pySEB/tree/main/Examples)
 - [Project README](https://github.com/Tobionecenobi/pySEB#readme)
 
 ## Contributing and support
