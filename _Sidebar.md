@@ -10,6 +10,7 @@
   - [Python User Guide](Python-User-Guide)
   - [C++ User Guide](Cpp-User-Guide)
 - **Reference**
+  - [Subunit Catalogue](Subunit-Catalogue)
   - [Python API](Python-API-Reference)
   - [C++ API](Cpp-API-Reference)
   - [Symbolic Backends](Symbolic-Backends)
