@@ -20,12 +20,11 @@ Linux is the primary development platform for the C++ core and the GiNaC test
 suite. Packaging CI builds Python wheels for Linux x86_64, Windows AMD64,
 macOS Intel, and macOS Apple Silicon.
 
-For Windows C++ development, WSL with Ubuntu is the recommended starting point;
-use the Ubuntu commands on this page inside WSL. Native Windows users may also
-find Lau Blom Grøndahl's
-[community MSYS2 guide](https://lag-science.com/sebonwindows.html) helpful for
-installing GSL, CLN, and GiNaC. After installing the dependencies, use the
-current pySEB CMake commands below to configure the project.
+Choose the detailed guide for your operating system:
+
+- [Building on Linux](Building-on-Linux)
+- [Building on macOS](Building-on-macOS)
+- [Building on Windows](Building-on-Windows)
 
 ## Get the source
 
