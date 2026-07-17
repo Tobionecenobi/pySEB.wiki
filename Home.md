@@ -18,6 +18,9 @@ and conversion to native SymPy expressions in Python.
 | Install or build pySEB | [Build Guides](Build-Guides) |
 | Find working Python programs | [Python Examples](Python-Examples) |
 | Find working C++ programs | [C++ Examples](Cpp-Examples) |
+| Add or validate a subunit | [Adding a Subunit](Adding-a-Subunit) |
+| Cite SEB or read the theory | [Publications and Citation](Publications-and-Citation) |
+| Diagnose a problem | [Troubleshooting and FAQ](Troubleshooting-and-FAQ) |
 
 ## Install from source
 
@@ -65,6 +68,8 @@ Expected output includes `World` and the `portable` and `sympy` backends.
 - [Issue tracker](https://github.com/Tobionecenobi/pySEB/issues)
 - [Python documentation in the repository](https://github.com/Tobionecenobi/pySEB/blob/main/docs/python.md)
 - [Symbolic backend design](https://github.com/Tobionecenobi/pySEB/blob/main/docs/symbolic-backends.md)
+- [Repository architecture](Repository-Architecture)
+- [Theory overview](Theory-Overview)
 
 pySEB is under active development. Bug reports, questions, documentation
 improvements, and validated new subunits are welcome.

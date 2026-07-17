@@ -24,4 +24,12 @@
 - **Examples**
   - [Python Examples](Python-Examples)
   - [C++ Examples](Cpp-Examples)
+- **Developer Guide**
+  - [Repository Architecture](Repository-Architecture)
+  - [Adding a Subunit](Adding-a-Subunit)
+  - [Testing and Validation](Testing-and-Validation)
+- **Project**
+  - [Theory Overview](Theory-Overview)
+  - [Publications and Citation](Publications-and-Citation)
+  - [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
 - [Source Repository](https://github.com/Tobionecenobi/pySEB)
