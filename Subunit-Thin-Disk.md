@@ -44,7 +44,7 @@ world.Add(graph, "decorated_disk");
 
 ## 9. Validation
 
-[Thin-disk validation data](https://github.com/Tobionecenobi/pySEB/tree/main/Examples/Validation/ThinDisk)
+[Thin-disk validation data](https://github.com/Tobionecenobi/pySEB/tree/main/Examples/Validation/ThinDisk_R1)
 cover the implemented scattering functions.
 
 ## 10. Literature and examples
