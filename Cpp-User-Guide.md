@@ -29,6 +29,12 @@ if (!sebsym::set_backend("portable")) {
 }
 ```
 
+## Inspect a model
+
+For a large nested structure, use `hasName`, `getGraphID`, `printLinks`,
+`printGraphIDs`, and `folderprint` to verify construction before requesting a
+symbolic result. See [Inspecting Structures](Inspecting-Structures).
+
 Use `ginac` instead of `portable` in a GiNaC-enabled build.
 
 ## Construct and name a structure
@@ -118,3 +124,4 @@ expression, and evaluates finite results for a fully specified parameter list.
 - [C++ Examples](Cpp-Examples)
 - [Naming and Linking](Naming-and-Linking)
 - [Build Guides](Build-Guides)
+- [Inspecting Structures](Inspecting-Structures)

@@ -84,6 +84,7 @@ Useful contribution paths include:
 
 Before contributing implementation changes, read:
 
+- [Contributing](Contributing)
 - [Repository Architecture](Repository-Architecture)
 - [Adding a Subunit](Adding-a-Subunit)
 - [Testing and Validation](Testing-and-Validation)

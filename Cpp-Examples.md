@@ -13,7 +13,7 @@ For step-by-step models using the current portable interface, start with the
 
 | Task | Start with |
 | --- | --- |
-| Link rods end to end | `Chain_Rod_end-to-end.cpp` |
+| Link rods end to end | [Random-walk rod tutorial](https://tobionecenobi.github.io/pySEB/tutorials/random-walk-rods.html) |
 | Construct a star or micelle | `Star.cpp` or `Micelle.cpp` |
 | Build reusable branched structures | `Dendrimer.cpp` |
 | Reproduce a published star chain | `DiBlockStarChain.cpp` |
@@ -105,5 +105,7 @@ The program prints the symbolic normalized form factor for a two-arm star.
 ## Related guides
 
 - [C++ User Guide](Cpp-User-Guide)
+- [Random-walk rod tutorial](https://tobionecenobi.github.io/pySEB/tutorials/random-walk-rods.html)
+- [Inspecting Structures](Inspecting-Structures)
 - [Subunit Catalogue](Subunit-Catalogue)
 - [Testing and validation sources](https://github.com/Tobionecenobi/pySEB/tree/main/Tests)

@@ -9,6 +9,7 @@
 - **User Guides**
   - [Python User Guide](Python-User-Guide)
   - [C++ User Guide](Cpp-User-Guide)
+  - [Inspecting Structures (C++)](Inspecting-Structures)
   - [Numerical Subunits](Numerical-Subunits)
   - [PDB Structures](PDB-Structures)
 - **Tutorials**
@@ -16,6 +17,7 @@
   - [Diblock Copolymer](https://tobionecenobi.github.io/pySEB/tutorials/diblock-copolymer.html)
   - [Sphere–Polymer Micelle](https://tobionecenobi.github.io/pySEB/tutorials/micelle.html)
   - [Nested Structures](https://tobionecenobi.github.io/pySEB/tutorials/nested-structures.html)
+  - [Random-Walk Rod Chain](https://tobionecenobi.github.io/pySEB/tutorials/random-walk-rods.html)
   - [Parameter Sweeps](https://tobionecenobi.github.io/pySEB/tutorials/parameter-sweeps.html)
   - [PDB with a Polymer](https://tobionecenobi.github.io/pySEB/tutorials/pdb-polymer.html)
 - **Reference**
@@ -28,10 +30,12 @@
   - [Linux](Building-on-Linux)
   - [macOS](Building-on-macOS)
   - [Windows](Building-on-Windows)
+  - [Manual CLN and GiNaC](Manual-Dependency-Builds)
 - **Examples**
   - [Python Examples](Python-Examples)
   - [C++ Examples](Cpp-Examples)
 - **Developer Guide**
+  - [Contributing](Contributing)
   - [Repository Architecture](Repository-Architecture)
   - [Adding a Subunit](Adding-a-Subunit)
   - [Testing and Validation](Testing-and-Validation)

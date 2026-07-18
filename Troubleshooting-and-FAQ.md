@@ -24,6 +24,9 @@ pkg-config --modversion cln
 Then configure a fresh `build-ninja-ginac` directory with
 `SEB_ENABLE_GINAC_BACKEND=ON` and the dependency prefix if needed.
 
+If packages are unavailable, build both under a user-owned prefix with
+[Manual CLN and GiNaC Builds](Manual-Dependency-Builds).
+
 ## Why use separate build directories?
 
 CMake caches backend and Python options. Use `build-core`,

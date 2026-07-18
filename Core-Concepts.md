@@ -43,6 +43,18 @@ world.Add(graph, "diblock")
 A named structure can be inserted and linked again, allowing stars, chains,
 dendrimers, micelles, and other nested models to be assembled hierarchically.
 
+## Graph topology
+
+The composition graph is connected and acyclic. `Link` adds a new subunit or a
+new instance of a reusable structure to an existing graph; it does not connect
+two already-present nodes to close a cycle. This tree-like topology makes the
+path between two reference points unique, which is required by the recursive
+scattering construction.
+
+This restriction concerns links between subunits. A subunit may itself
+represent a closed geometry, such as `GaussianLoop` or `ThinCircle`, because
+its internal scattering is supplied by that subunit.
+
 ## Names and tags
 
 Every subunit has a unique name used in paths such as `poly1.end2`. An optional
@@ -91,3 +103,4 @@ Names inside nested structures use colon-separated paths. See
 - [Getting Started](Getting-Started)
 - [Naming and Linking](Naming-and-Linking)
 - [Scattering Quantities](Scattering-Quantities)
+- [Inspecting Structures](Inspecting-Structures)

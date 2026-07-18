@@ -19,6 +19,7 @@ and conversion to native SymPy expressions in Python.
 | Install or build pySEB | [Build Guides](Build-Guides) |
 | Find working Python programs | [Python Examples](Python-Examples) |
 | Find working C++ programs | [C++ Examples](Cpp-Examples) |
+| Contribute code or documentation | [Contributing](Contributing) |
 | Add or validate a subunit | [Adding a Subunit](Adding-a-Subunit) |
 | Cite SEB or read the theory | [Publications and Citation](Publications-and-Citation) |
 | Review current development priorities | [Project Status and Roadmap](Project-Status-and-Roadmap) |

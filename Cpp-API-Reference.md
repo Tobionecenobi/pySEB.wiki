@@ -30,6 +30,25 @@ World world("World");
 | `Link(type, newRef, oldRef, tag)` | Create and connect an analytic subunit. |
 | `Link(GraphID, ref1, ref2)` | Instantiate and connect a reusable graph. |
 
+Construction grows connected, acyclic graphs by attaching a new subunit or
+structure instance. It does not create a link between two existing nodes.
+
+### Inspection and diagnostics
+
+| Method | Purpose |
+| --- | --- |
+| `hasName(name)` | Test whether a name is known before using stricter queries. |
+| `isSubunit(name)` / `isStructure(name)` | Classify a known top-level name. |
+| `getGraphID(name)` | Return the connected graph containing a name. |
+| `getSubunit(name)` / `getStructure(name)` | Return the corresponding public object pointer. |
+| `isLinked(ref1, ref2)` | Test whether two references have a direct link. |
+| `printLinks()` | Print the links recorded in the world. |
+| `printGraphIDs()` | Print names grouped by graph ID. |
+| `folderprint(name)` | Print a nested structure as a hierarchy. |
+
+See [Inspecting Structures](Inspecting-Structures) for a complete example and
+captured output.
+
 ### Symbolic scattering
 
 | Method | Purpose |
@@ -40,6 +59,9 @@ World world("World");
 | `PhaseFactor` and variants | Phase between two references. |
 | `RadiusOfGyration2` | Squared radius of gyration. |
 | `SMSD_ref2scat`, `SMSD_ref2ref`, `SMSD_scat2scat` | Symbolic mean-square distances. |
+| `FormFactor_Normalization` | Total excess scattering length squared. |
+| `FormFactorAmplitude_Normalization` | Total excess scattering length. |
+| `Count` / `CountPairs` | Symbolic counts of contributing objects or pairs at a selected depth. |
 
 ### Evaluation
 
@@ -85,3 +107,4 @@ model construction, derivation, and evaluation boundaries.
 - [C++ User Guide](Cpp-User-Guide)
 - [Symbolic Backends](Symbolic-Backends)
 - [C++ Examples](Cpp-Examples)
+- [Inspecting Structures](Inspecting-Structures)

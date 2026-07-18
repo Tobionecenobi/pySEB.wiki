@@ -151,9 +151,8 @@ configuring:
 -DCMAKE_PREFIX_PATH=/path/to/dependency/prefix
 ```
 
-The [manual GiNaC and GSL dependency guide](https://github.com/Tobionecenobi/SEB/wiki/Installing-SEB:-Guide-for-GiNaC-and-GSL-Dependencies)
-describes building CLN first and GiNaC second when distribution packages are
-not available.
+The [manual CLN and GiNaC build guide](Manual-Dependency-Builds) describes a
+user-local source installation when distribution packages are not available.
 
 ## Next steps
 

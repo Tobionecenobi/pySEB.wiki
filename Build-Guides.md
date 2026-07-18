@@ -112,5 +112,11 @@ selected build directory. For Python:
 python -c "import pyseb; print(pyseb.available_backends())"
 ```
 
+## Manual dependencies
+
+If a Linux package manager does not provide suitable CLN and GiNaC development
+packages, follow [Manual CLN and GiNaC Builds](Manual-Dependency-Builds). Build
+CLN first because GiNaC depends on it.
+
 Continue with [Getting Started](Getting-Started) or browse the
 [Python](Python-Examples) and [C++](Cpp-Examples) examples.
