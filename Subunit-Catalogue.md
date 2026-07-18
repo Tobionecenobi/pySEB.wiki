@@ -4,6 +4,12 @@ Subunits provide the scattering building blocks used by `World`. Analytic
 subunits can be constructed by type string in Python or C++. Numerical objects
 are constructed directly and added to a world.
 
+![Overview of the original analytic SEB subunits and their reference points](https://github.com/Tobionecenobi/SEB/assets/22714271/8ca00de9-60e3-4895-bc50-648d4b9f6d68)
+
+The figure shows the original analytic geometry set. The table below is the
+current catalogue and additionally includes numerical coordinate-cloud
+models.
+
 | Model | Structural parameters | Specific references | Distributed references | Implementation |
 | --- | --- | --- | --- | --- |
 | [GaussianPolymer](Subunit-Gaussian-Polymer) | `Rg` | `end1`, `middle`, `end2` | `contour` | Analytic |

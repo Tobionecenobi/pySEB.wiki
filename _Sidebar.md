@@ -36,6 +36,7 @@
   - [Adding a Subunit](Adding-a-Subunit)
   - [Testing and Validation](Testing-and-Validation)
 - **Project**
+  - [Status and Roadmap](Project-Status-and-Roadmap)
   - [Theory Overview](Theory-Overview)
   - [Publications and Citation](Publications-and-Citation)
   - [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
