@@ -48,5 +48,5 @@ The repository includes
 ## 10. Literature and examples
 
 See the
-[implementation header](https://github.com/Tobionecenobi/pySEB/blob/main/seb/Subunits/ThinSphericalShell.hpp)
+[ThinSphericalShell model](https://github.com/Tobionecenobi/pySEB/blob/main/models/ThinSphericalShell.pyseb.yaml)
 for the full analytic quantities.

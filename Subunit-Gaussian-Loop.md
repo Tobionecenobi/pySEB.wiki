@@ -48,5 +48,6 @@ provide sampled form-factor comparisons.
 
 ## 10. Literature and examples
 
-The source header documents the Gaussian-loop statistics and its derivation
-notebook references.
+The
+[GaussianLoop model](https://github.com/Tobionecenobi/pySEB/blob/main/models/GaussianLoop.pyseb.yaml)
+documents the Gaussian-loop statistics and its derivation notebook references.

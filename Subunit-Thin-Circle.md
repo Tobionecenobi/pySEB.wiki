@@ -48,5 +48,5 @@ by this model.
 ## 10. Literature and examples
 
 See the
-[ThinCircle implementation](https://github.com/Tobionecenobi/pySEB/blob/main/seb/Subunits/ThinCircle.hpp)
+[ThinCircle model](https://github.com/Tobionecenobi/pySEB/blob/main/models/ThinCircle.pyseb.yaml)
 for the documented analytic expression and derivation references.

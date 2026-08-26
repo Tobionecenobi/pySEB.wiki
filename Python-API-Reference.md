@@ -77,9 +77,11 @@ functions, Bessel J0/J1, and Dawson's function.
 
 ## Analytic subunit classes
 
-`GaussianPolymer`, `GaussianLoop`, `ThinCircle`, `ThinRod`, `ThinDisk`,
-`ThinSphericalShell`, `SolidSphere`, `SolidSphericalShell`, `SolidCylinder`, and
-`Point` can be constructed directly or selected by type string.
+`ThinDisk` and `SolidCylinder` can be constructed directly or selected by type
+string; both use numerical quadrature internally. `GaussianPolymer`,
+`GaussianLoop`, `ThinCircle`, `ThinRod`, `ThinSphericalShell`, `SolidSphere`,
+`SolidSphericalShell`, and `Point` are YAML catalogue models selected only by
+type string, for example `World.Add("ThinRod", ...)`.
 
 ## Numerical classes
 

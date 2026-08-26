@@ -51,5 +51,5 @@ cover amplitudes and phase factors.
 ## 10. Literature and examples
 
 See the
-[implementation header](https://github.com/Tobionecenobi/pySEB/blob/main/seb/Subunits/SolidSphericalShell.hpp)
+[SolidSphericalShell model](https://github.com/Tobionecenobi/pySEB/blob/main/models/SolidSphericalShell.pyseb.yaml)
 for the complete analytic definitions.

@@ -73,10 +73,12 @@ for model in world.list_subunit_models():
 
 `Point` and `GaussianPolymer` are YAML catalogue models. Their former direct
 constructors (`pyseb.Point()`, `pyseb.GaussianPolymer()`, `new Point()`, and
-`new GaussianPolymer()`) were removed. Migrate direct construction to
-`World.Add("Point", ...)`, `World.Add("GaussianPolymer", ...)`, or the
-corresponding canonical IDs. Existing executable, callback, integrated, and
-coordinate-cloud model classes remain available.
+`new GaussianPolymer()`) were removed. `GaussianLoop`, `ThinCircle`, `ThinRod`,
+`ThinSphericalShell`, `SolidSphere`, and `SolidSphericalShell` were migrated the
+same way; their direct constructors were removed too. Migrate direct
+construction to `World.Add("Point", ...)`, `World.Add("GaussianPolymer", ...)`,
+or the corresponding canonical IDs. Existing executable, callback, integrated,
+and coordinate-cloud model classes remain available.
 
 ## Acceptance checklist
 
