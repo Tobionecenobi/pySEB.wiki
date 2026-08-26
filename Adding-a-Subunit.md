@@ -1,97 +1,111 @@
 # Adding a Subunit
 
-A new analytic subunit must define its geometry, symbols, scattering
-expressions, reference points, size quantities, registration, bindings, and
-validation evidence.
+There are two ways to add an analytic model. A standalone file-defined model
+needs only one `.pyseb.yaml` file. A model contributed to pySEB's bundled
+catalogue needs some additional integration work if it should provide the same
+C++ and Python convenience classes as Point and GaussianPolymer.
 
-## 1. Choose a model and template
+Start from `models/GaussianPolymer.pyseb.yaml` or the complete
+[File-Defined Subunits](File-Defined-Subunits) reference. A model file defines
+its parameters, dimensionless variables, fixed and distributed references,
+scattering expressions, size expressions, literature metadata, and optional
+reference validation cases.
 
-Start from the closest implementation in `seb/Subunits/`. Write down the
-physical parameters, specific references, distributed reference types,
-normalization, and literature source before coding.
+## Standalone file-defined model
 
-## 2. Implement the class
+Use this workflow for a model maintained outside the pySEB repository or one
+that does not need a dedicated class such as `pyseb.MyModel`.
 
-Create a header deriving from `SubUnit`. In the constructor, assign the subunit
-type and public name. In `Init`, call the base initializer before defining
-references and symbols.
-
-## 3. Define parameters and variables
-
-Create global `q`, tagged structural symbols, and any dimensionless variables
-through `SymbolInterface`. Register structural parameters and mappings such as
-`x = q R` or `x = (q Rg)^2`.
-
-## 4. Register reference points
-
-Use `setReferencePointName` for fixed geometric points and
-`setDistReferencePointType` for distributed selections. Reference strings are
-public API and must remain stable after release.
-
-## 5. Implement scattering quantities
-
-Supply:
-
-- normalized form factor;
-- amplitude for every reference type;
-- phase factor for every required reference pair;
-- squared radius of gyration;
-- reference-to-scatterer mean-square distances;
-- reference-to-reference mean-square distances.
-
-Expressions must have finite analytic q→0 limits consistent with their
-normalization.
-
-## 6. Register construction
-
-- Add the enum value to the subunit constants.
-- Include the header from `Subunits.hpp`.
-- Add the public type-string branch to `CreateSubunit.hpp`.
-- Use the same spelling for enum, class, type string, bindings, and wiki page.
-
-## 7. Expose Python when appropriate
-
-Add the class to the pybind11 subunit registrations. Plain analytic models need
-a constructor; custom numerical models should expose their user-facing
-configuration methods and lifetime policy.
-
-## 8. Add validation
-
-Provide independently sampled or derived reference values in `Examples/Validation`
-and a validation program or GoogleTest. Cover form factor, every amplitude,
-every nontrivial phase pair, radius of gyration, and mean-square distances.
-
-Test q=0, small q, representative intermediate q, and large q where applicable.
-Compare portable and GiNaC evaluation for their common function subset.
-
-## 9. Build all configurations
+1. Choose a namespaced model ID such as `my-lab/BranchedPolymer` and a model
+   version.
+2. List structural parameters and every public reference name.
+3. Supply the normalized form factor, an amplitude for every reference, and
+   every required unordered phase pair.
+4. Supply radius-of-gyration squared, every reference-to-scatterer size, and
+   every required reference-pair size.
+5. Add numerical reference cases derived independently from the formulas.
+6. Validate and load the file:
 
 ```bash
-make core
-make ginac
-make tests
-make python
-PYTHONPATH="$PWD/build-python/pyseb:$PWD" \
-  python -m unittest discover -s pyseb/tests/python
+pyseb-subunit validate BranchedPolymer.pyseb.yaml
 ```
 
-## 10. Document the model
+```python
+world = pyseb.World()
+world.add_subunit_file("BranchedPolymer.pyseb.yaml", "polymer")
+```
 
-Add a row to [Subunit Catalogue](Subunit-Catalogue) and an individual page using
-the existing ten-section template. Link validation data, literature, Python,
-and C++ examples.
+Directory registration is explicit and non-recursive:
+
+```python
+world.register_subunit_directory("lab-models")
+world.Add("my-lab/BranchedPolymer", "polymer")
+```
+
+This workflow does not require a C++ header, enum, factory branch, or Python
+binding. The model is loaded directly from its file or registered directory.
+
+## Bundled catalogue model
+
+Putting a YAML file in `models/` is not, by itself, sufficient in the current
+implementation. To ship a model with pySEB and give it dedicated convenience
+classes—for example `GaussianPolymer` in C++ and `pyseb.GaussianPolymer()` in
+Python—complete these steps:
+
+1. Add `models/MyModel.pyseb.yaml`, including metadata and independent
+   validation cases.
+2. Add a thin compatibility wrapper in `seb/Subunits/MyModel.hpp`. The wrapper
+   should derive from `FileDefinedSubunit` and load the embedded definition;
+   scattering formulas must remain in YAML rather than being duplicated in
+   the header.
+3. Add the model type to `seb/Subunits/Constants.hpp`, include the wrapper from
+   `seb/Subunits/Subunits.hpp`, and add its legacy short name to
+   `seb/Subunits/CreateSubunit.hpp`.
+4. Add the YAML file to the embedded-model generation and installation rules
+   in `CMakeLists.txt` and expose it from
+   `seb/SubunitIO/BundledModels.cpp.in`.
+5. Add the C++ convenience class to `pyseb/bindings/bindings.cpp`, then export
+   its Python wrapper through `pyseb/subunits.py` and `pyseb/__init__.py` so
+   editors can discover `pyseb.MyModel`.
+6. Add C++ and Python equivalence tests covering the canonical model ID, legacy
+   short name, direct file loading, q=0, small positive q, representative q
+   values, and Guinier sizes.
+7. Check that the source distribution, wheel, installed C++ data directory,
+   and generated embedded catalogue all contain the YAML definition.
+
+The model-specific `.hpp` file is therefore required for the current
+convenience-class workflow. It is not required for direct file loading or
+per-World registration. The compatibility wrapper should contain no analytic
+model equations; the YAML file remains the canonical source.
 
 ## Acceptance checklist
 
-- Type-string construction succeeds in C++ and Python.
-- All declared references can be queried and linked.
-- q=0 normalization and size expansions are correct.
-- Sampled validation stays within a documented tolerance.
-- Portable, GiNaC, and Python tests pass.
-- The catalogue, API references, and examples link to the new model.
+- The schema and safe expression parser accept the file.
+- Every declared reference has amplitude and size expressions.
+- Every required phase and reference-distance pair is defined exactly once.
+- Normalization at q=0 and Guinier sizes are correct.
+- Reference cases cover q=0, small q, and representative q values.
+- The model evaluates through both portable and GiNaC backends.
+- Citations and parameter/reference descriptions are included.
+
+## When declarative expressions are not enough
+
+Use a C++ class for numerical integration, specialized optimized behavior, or
+a new primitive unavailable in the portable expression backend. Use
+`NumericalSubunit`, `IntegratedSubunit`, or `DebyeSphereCloud` for callbacks
+and coordinate data. These are explicit trusted-code APIs and are not loaded
+from declarative model files.
+
+Models that require numerical integration, specialized optimized behavior, or
+new primitives unavailable in the portable expression backend need a real
+`SubUnit` implementation rather than the thin file-defined compatibility
+wrapper described above. Such implementations also require an enum, master
+include, factory branch, Python binding when needed, tests, validation data,
+and documentation.
 
 ## Related pages
 
-- [Repository Architecture](Repository-Architecture)
+- [File-Defined Subunits](File-Defined-Subunits)
+- [Subunit Catalogue](Subunit-Catalogue)
 - [Testing and Validation](Testing-and-Validation)
 - [Numerical Subunits](Numerical-Subunits)
