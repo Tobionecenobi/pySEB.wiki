@@ -1,9 +1,9 @@
 # Adding a Subunit
 
-There are two ways to add an analytic model. A standalone file-defined model
-needs only one `.pyseb.yaml` file. A model contributed to pySEB's bundled
-catalogue needs some additional integration work if it should provide the same
-C++ and Python convenience classes as Point and GaussianPolymer.
+An analytic model is contributed to pySEB by adding one `.pyseb.yaml` file.
+Immediate `models/*.pyseb.yaml` files are automatically embedded, installed,
+validated, and registered; no model-specific C++ header or Python class is
+required.
 
 Start from `models/GaussianPolymer.pyseb.yaml` or the complete
 [File-Defined Subunits](File-Defined-Subunits) reference. A model file defines
@@ -16,8 +16,9 @@ reference validation cases.
 Use this workflow for a model maintained outside the pySEB repository or one
 that does not need a dedicated class such as `pyseb.MyModel`.
 
-1. Choose a namespaced model ID such as `my-lab/BranchedPolymer` and a model
-   version.
+1. Choose a namespaced model ID such as `my-lab/BranchedPolymer`, a short
+   `api_name` such as `BranchedPolymer`, and a model version. The API name must
+   start with a letter and contain only letters and digits.
 2. List structural parameters and every public reference name.
 3. Supply the normalized form factor, an amplitude for every reference, and
    every required unordered phase pair.
@@ -40,6 +41,7 @@ Directory registration is explicit and non-recursive:
 ```python
 world.register_subunit_directory("lab-models")
 world.Add("my-lab/BranchedPolymer", "polymer")
+world.Add("BranchedPolymer", "secondpolymer")
 ```
 
 This workflow does not require a C++ header, enum, factory branch, or Python
@@ -47,36 +49,34 @@ binding. The model is loaded directly from its file or registered directory.
 
 ## Bundled catalogue model
 
-Putting a YAML file in `models/` is not, by itself, sufficient in the current
-implementation. To ship a model with pySEB and give it dedicated convenience
-classes—for example `GaussianPolymer` in C++ and `pyseb.GaussianPolymer()` in
-Python—complete these steps:
+To ship a model in the built-in catalogue:
 
-1. Add `models/MyModel.pyseb.yaml`, including metadata and independent
-   validation cases.
-2. Add a thin compatibility wrapper in `seb/Subunits/MyModel.hpp`. The wrapper
-   should derive from `FileDefinedSubunit` and load the embedded definition;
-   scattering formulas must remain in YAML rather than being duplicated in
-   the header.
-3. Add the model type to `seb/Subunits/Constants.hpp`, include the wrapper from
-   `seb/Subunits/Subunits.hpp`, and add its legacy short name to
-   `seb/Subunits/CreateSubunit.hpp`.
-4. Add the YAML file to the embedded-model generation and installation rules
-   in `CMakeLists.txt` and expose it from
-   `seb/SubunitIO/BundledModels.cpp.in`.
-5. Add the C++ convenience class to `pyseb/bindings/bindings.cpp`, then export
-   its Python wrapper through `pyseb/subunits.py` and `pyseb/__init__.py` so
-   editors can discover `pyseb.MyModel`.
-6. Add C++ and Python equivalence tests covering the canonical model ID, legacy
-   short name, direct file loading, q=0, small positive q, representative q
-   values, and Guinier sizes.
-7. Check that the source distribution, wheel, installed C++ data directory,
-   and generated embedded catalogue all contain the YAML definition.
+1. Add `models/MyModel.pyseb.yaml`, including a unique canonical `id`, a unique
+   `api_name`, metadata, and independent validation cases.
+2. Run `pyseb-subunit validate models/MyModel.pyseb.yaml`.
+3. Run the C++ and Python test suites. Their catalogue completeness tests
+   enumerate the model directory, validate every definition, and construct
+   every model through both names.
 
-The model-specific `.hpp` file is therefore required for the current
-convenience-class workflow. It is not required for direct file loading or
-per-World registration. The compatibility wrapper should contain no analytic
-model equations; the YAML file remains the canonical source.
+That YAML file is the entire model contribution. The sorted, non-recursive
+CMake discovery rule automatically embeds it in the library and installs it in
+the Python package and C++ data directory. The source manifest already includes
+all model YAML files recursively. Do not add a model header, enum, factory
+branch, binding, Python wrapper, manifest entry, or CMake filename entry.
+
+Python model discovery is deliberately registry-based:
+
+```python
+for model in world.list_subunit_models():
+    print(model.id, model.api_name, model.model_version)
+```
+
+`Point` and `GaussianPolymer` are YAML catalogue models. Their former direct
+constructors (`pyseb.Point()`, `pyseb.GaussianPolymer()`, `new Point()`, and
+`new GaussianPolymer()`) were removed. Migrate direct construction to
+`World.Add("Point", ...)`, `World.Add("GaussianPolymer", ...)`, or the
+corresponding canonical IDs. Existing executable, callback, integrated, and
+coordinate-cloud model classes remain available.
 
 ## Acceptance checklist
 
@@ -98,8 +98,7 @@ from declarative model files.
 
 Models that require numerical integration, specialized optimized behavior, or
 new primitives unavailable in the portable expression backend need a real
-`SubUnit` implementation rather than the thin file-defined compatibility
-wrapper described above. Such implementations also require an enum, master
+`SubUnit` implementation. Such implementations also require an enum, master
 include, factory branch, Python binding when needed, tests, validation data,
 and documentation.
 
