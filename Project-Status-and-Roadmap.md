@@ -11,9 +11,9 @@ instructions, and development procedures belong in this wiki.
 - Optional GiNaC support for native C++ symbolic algebra.
 - Native SymPy conversion in Python.
 - Direct scalar and vector evaluation of composite scattering structures.
-- A YAML-only analytic subunit catalogue, including safe finite
-  one-dimensional integrals, plus callback-defined numerical subunits, Debye
-  sphere clouds, and PDB-derived atom clouds.
+- A YAML-only analytic subunit catalogue, including safe finite ordered
+  iterated integrals, plus callback-defined numerical subunits, Debye sphere
+  clouds, and PDB-derived atom clouds.
 - Linux, macOS, and Windows build paths.
 - Executable Python tutorials and compiled C++ tutorial programs on GitHub
   Pages.
@@ -36,6 +36,13 @@ instructions, and development procedures belong in this wiki.
 - Expand the executable recipe and validation galleries.
 - Expand the declarative expression primitives and validation gallery for new
   YAML-only subunits.
+- Evaluate an optional multidimensional cubature backend for suitable
+  fixed-domain integrals. Use the Spheroid's 2D surface-amplitude and 3D
+  surface-to-surface integrals as initial benchmarks, then consider future
+  non-axisymmetric ellipsoids, curved or toroidal shells, and heterogeneous or
+  rough surfaces where coupled multidimensional domains may make nested scalar
+  quadrature costly. Include dependency and build integration, clear bounds
+  semantics, backend selection, and benchmark coverage.
 - Continue clarifying boundaries between the C++ scattering core, symbolic
   backends, Python bindings, and optional components.
 
