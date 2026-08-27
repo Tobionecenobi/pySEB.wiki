@@ -11,8 +11,9 @@ instructions, and development procedures belong in this wiki.
 - Optional GiNaC support for native C++ symbolic algebra.
 - Native SymPy conversion in Python.
 - Direct scalar and vector evaluation of composite scattering structures.
-- Analytic subunits, callback-defined numerical subunits, Debye sphere clouds,
-  and PDB-derived atom clouds.
+- A YAML-only analytic subunit catalogue, including safe finite
+  one-dimensional integrals, plus callback-defined numerical subunits, Debye
+  sphere clouds, and PDB-derived atom clouds.
 - Linux, macOS, and Windows build paths.
 - Executable Python tutorials and compiled C++ tutorial programs on GitHub
   Pages.
@@ -33,8 +34,8 @@ instructions, and development procedures belong in this wiki.
 - Import and export complete `World` structures so models can be saved,
   exchanged, and reconstructed.
 - Expand the executable recipe and validation galleries.
-- Improve reusable tooling for adding, registering, binding, and validating
-  new subunits.
+- Expand the declarative expression primitives and validation gallery for new
+  YAML-only subunits.
 - Continue clarifying boundaries between the C++ scattering core, symbolic
   backends, Python bindings, and optional components.
 

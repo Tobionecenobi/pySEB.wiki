@@ -6,7 +6,9 @@
 
 ## 2. API names
 
-Python class and C++ class/type string: `SolidCylinder`.
+Registry API name: `SolidCylinder`. Canonical model ID:
+`pyseb/SolidCylinder`. Construct it with `World.Add()` or `World.Link()`;
+there is no direct model class.
 
 ## 3. Parameters
 
@@ -23,8 +25,9 @@ types, phase factors, radius of gyration, and mean-square distances.
 
 ## 6. Variables and equations
 
-The dimensionless variables are `x = q R` and `y = q L`; the expressions use
-Bessel functions and orientational integrals.
+The dimensionless variables are `x = q R` and `y = q L`. Form factors,
+amplitudes, and phases are named CQUAD orientational integrals using stable
+`sinc` and `jinc` primitives.
 
 ## 7. Python example
 
@@ -51,4 +54,5 @@ cover multiple amplitudes and phase-factor pairs.
 
 See the
 [symbolic-integral example](https://github.com/Tobionecenobi/pySEB/blob/main/pyseb/examples/python/symbolic_integral.py)
-and implementation header.
+and
+[`models/SolidCylinder.pyseb.yaml`](https://github.com/Tobionecenobi/pySEB/blob/main/models/SolidCylinder.pyseb.yaml).

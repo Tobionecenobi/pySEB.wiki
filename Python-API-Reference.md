@@ -77,11 +77,10 @@ functions, Bessel J0/J1, and Dawson's function.
 
 ## Analytic subunit classes
 
-`ThinDisk` and `SolidCylinder` can be constructed directly or selected by type
-string; both use numerical quadrature internally. `GaussianPolymer`,
-`GaussianLoop`, `ThinCircle`, `ThinRod`, `ThinSphericalShell`, `SolidSphere`,
-`SolidSphericalShell`, and `Point` are YAML catalogue models selected only by
-type string, for example `World.Add("ThinRod", ...)`.
+All analytic catalogue models are YAML definitions selected by type string,
+for example `World.Add("ThinRod", ...)`. This includes the integral-backed
+`ThinDisk` and `SolidCylinder`; analytic catalogue models do not expose direct
+Python constructors. Discover them with `world.list_subunit_models()`.
 
 ## Numerical classes
 

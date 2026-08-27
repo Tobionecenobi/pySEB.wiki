@@ -6,7 +6,9 @@
 
 ## 2. API names
 
-Python class and C++ class/type string: `ThinDisk`.
+Registry API name: `ThinDisk`. Canonical model ID: `pyseb/ThinDisk`.
+Construct it with `World.Add()` or `World.Link()`; there is no direct model
+class.
 
 ## 3. Parameters
 
@@ -23,8 +25,9 @@ of gyration, and mean-square distances.
 
 ## 6. Variables and equations
 
-The natural variable is `x = q R`; orientational amplitudes include Bessel
-integrals.
+The natural variable is `x = q R`. Center and rim amplitudes use safe named
+QAG integrals over the orientation angle, with stable `jinc` evaluation at the
+endpoints.
 
 ## 7. Python example
 
@@ -49,6 +52,6 @@ cover the implemented scattering functions.
 
 ## 10. Literature and examples
 
-See the
-[ThinDisk implementation](https://github.com/Tobionecenobi/pySEB/blob/main/seb/Subunits/ThinDisk.hpp)
-for the analytic definitions.
+See
+[`models/ThinDisk.pyseb.yaml`](https://github.com/Tobionecenobi/pySEB/blob/main/models/ThinDisk.pyseb.yaml)
+for the complete declarative definition.

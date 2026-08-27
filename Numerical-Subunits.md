@@ -1,7 +1,10 @@
 # Numerical Subunits
 
-`NumericalSubunit` lets a coordinate model, numerical integral, simulation, or
-external solver participate in the same `World` graph as analytic subunits.
+`NumericalSubunit` lets a coordinate model, simulation, multidimensional or
+specialized integral, or external solver participate in the same `World`
+graph as analytic subunits. Safe finite one-dimensional analytic integrals can
+instead be written directly in `.pyseb.yaml`; see
+[File-Defined Subunits](File-Defined-Subunits).
 
 ## Prerequisites
 

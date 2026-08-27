@@ -3,8 +3,9 @@
 Analytic subunits can be defined in a safe, declarative `.pyseb.yaml` file and
 loaded from both C++ and Python without rebuilding pySEB.
 
-The canonical examples are `models/Point.pyseb.yaml` and
-`models/GaussianPolymer.pyseb.yaml`. The rendered documentation contains the
+The canonical examples include `models/Point.pyseb.yaml`,
+`models/GaussianPolymer.pyseb.yaml`, and the integral-backed
+`models/SolidCylinder.pyseb.yaml`. The rendered documentation contains the
 complete [schema and usage guide](https://tobionecenobi.github.io/pySEB/file-defined-subunits.html).
 
 ## Python
@@ -43,9 +44,9 @@ automatically embedded, installed, validated, and registered under its
 canonical `id` and short `api_name`. No C++ header, enum, factory branch,
 binding, manifest edit, or CMake filename edit is needed.
 
-Point and GaussianPolymer are constructed through `World.Add()` or
-`World.Link()`; their old direct C++ and Python constructors are intentionally
-not part of the API. Python discovery is available through
+All analytic catalogue models, including ThinDisk and SolidCylinder, are
+constructed through `World.Add()` or `World.Link()`; their old direct C++ and
+Python constructors are intentionally not part of the API. Python discovery is available through
 `world.list_subunit_models()`, whose entries expose both `id` and `api_name`.
 
 ## Validation
@@ -59,5 +60,15 @@ expression syntax, and dependency cycles. Numerical reference cases embedded
 in the file run only through the validation API or command.
 
 Model files contain no executable code, imports, callbacks, automatic user
-directory scanning, or environment expansion. Numerical and coordinate-based
-models continue to use the explicit numerical APIs.
+directory scanning, or environment expansion.
+
+Schema v1 supports safe named finite one-dimensional integrals. A model-level
+`integration` block supplies CQUAD or QAG defaults, while an individual
+integral may override them. Bounds are finite and q-independent; nested and
+improper integrals are rejected. Symbolic queries retain an unevaluated
+integral, and `World.Evaluate*` performs numerical quadrature. See the rendered
+guide for the complete schema, scoping rules, `sinc`/`jinc` stability helpers,
+and error behavior.
+
+Multidimensional, nested, improper, data-driven, and specialized numerical
+models continue to use the explicit callback APIs.

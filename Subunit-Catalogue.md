@@ -42,10 +42,12 @@ use an anchor suffix such as `sphere.surface#arm1`. See
 
 ## Common quantities
 
-Analytic models supply a normalized form factor, amplitudes for their reference
-types, phase factors between references, radius of gyration, and mean-square
-distances. `DebyeSphereCloud` computes equivalent quantities numerically from
-its coordinates.
+Analytic models are bundled YAML definitions. They supply a normalized form
+factor, amplitudes for their reference types, phase factors between references,
+radius of gyration, and mean-square distances. ThinDisk and SolidCylinder use
+safe named one-dimensional integrals inside the same format.
+`DebyeSphereCloud` computes equivalent quantities numerically from its
+coordinates.
 
 ## Next steps
 

@@ -74,8 +74,9 @@ for model in world.list_subunit_models():
 `Point` and `GaussianPolymer` are YAML catalogue models. Their former direct
 constructors (`pyseb.Point()`, `pyseb.GaussianPolymer()`, `new Point()`, and
 `new GaussianPolymer()`) were removed. `GaussianLoop`, `ThinCircle`, `ThinRod`,
-`ThinSphericalShell`, `SolidSphere`, and `SolidSphericalShell` were migrated the
-same way; their direct constructors were removed too. Migrate direct
+`ThinSphericalShell`, `SolidSphere`, `SolidSphericalShell`, `ThinDisk`, and
+`SolidCylinder` were migrated the same way; their direct constructors were
+removed too. Migrate direct
 construction to `World.Add("Point", ...)`, `World.Add("GaussianPolymer", ...)`,
 or the corresponding canonical IDs. Existing executable, callback, integrated,
 and coordinate-cloud model classes remain available.
@@ -92,17 +93,15 @@ and coordinate-cloud model classes remain available.
 
 ## When declarative expressions are not enough
 
-Use a C++ class for numerical integration, specialized optimized behavior, or
-a new primitive unavailable in the portable expression backend. Use
-`NumericalSubunit`, `IntegratedSubunit`, or `DebyeSphereCloud` for callbacks
-and coordinate data. These are explicit trusted-code APIs and are not loaded
-from declarative model files.
+Finite one-dimensional integrals can be declared directly in YAML. Use the
+named `integrals` blocks documented in [File-Defined Subunits](File-Defined-Subunits),
+and prefer `sinc` and `jinc` for removable endpoint singularities. `ThinDisk`
+and `SolidCylinder` are complete catalogue examples.
 
-Models that require numerical integration, specialized optimized behavior, or
-new primitives unavailable in the portable expression backend need a real
-`SubUnit` implementation. Such implementations also require an enum, master
-include, factory branch, Python binding when needed, tests, validation data,
-and documentation.
+Use a trusted C++ or Python callback for multidimensional, nested, improper,
+data-driven, or specialized integration, or when a required primitive is not
+portable. `NumericalSubunit`, `IntegratedSubunit`, and `DebyeSphereCloud`
+remain available for those cases.
 
 ## Related pages
 
