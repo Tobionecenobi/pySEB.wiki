@@ -93,15 +93,18 @@ and coordinate-cloud model classes remain available.
 
 ## When declarative expressions are not enough
 
-Finite one-dimensional integrals can be declared directly in YAML. Use the
+Finite iterated integrals can be declared directly in YAML. Use the
 named `integrals` blocks documented in [File-Defined Subunits](File-Defined-Subunits),
-and prefer `sinc` and `jinc` for removable endpoint singularities. `ThinDisk`
-and `SolidCylinder` are complete catalogue examples.
+and prefer `sinc` and `jinc` for removable endpoint singularities. Keep the
+legacy scalar fields for one dimension; use the ordered `variables` sequence
+for two or more dimensions. `ThinDisk`, `SolidCylinder`, and `Spheroid` are
+catalogue examples.
 
-Use a trusted C++ or Python callback for multidimensional, nested, improper,
-data-driven, or specialized integration, or when a required primitive is not
-portable. `NumericalSubunit`, `IntegratedSubunit`, and `DebyeSphereCloud`
-remain available for those cases.
+YAML integrals use recursive scalar QAG/CQUAD, not general cubature. Use a
+trusted C++ or Python callback for improper, data-driven, specialized, or true
+cubature integration, or when a required primitive is not portable.
+`NumericalSubunit`, `IntegratedSubunit`, and `DebyeSphereCloud` remain
+available for those cases.
 
 ## Related pages
 

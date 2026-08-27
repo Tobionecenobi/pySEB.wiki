@@ -62,13 +62,18 @@ in the file run only through the validation API or command.
 Model files contain no executable code, imports, callbacks, automatic user
 directory scanning, or environment expansion.
 
-Schema v1 supports safe named finite one-dimensional integrals. A model-level
+Schema v1 supports safe named finite iterated integrals. A model-level
 `integration` block supplies CQUAD or QAG defaults, while an individual
-integral may override them. Bounds are finite and q-independent; nested and
-improper integrals are rejected. Symbolic queries retain an unevaluated
-integral, and `World.Evaluate*` performs numerical quadrature. See the rendered
-guide for the complete schema, scoping rules, `sinc`/`jinc` stability helpers,
+integral may override them. The legacy `variable`, `lower`, and `upper` fields
+describe one dimension. For multiple dimensions, `variables` is an ordered
+sequence of `{variable, lower, upper}` mappings, from outermost to innermost.
+Bounds are finite and q-independent; a bound may use dimensions declared
+earlier in the same integral. Named integral results cannot be used inside
+another integral or in size expressions. Symbolic queries retain nested
+unevaluated integrals, and `World.Evaluate*` performs recursive scalar
+quadrature. See the rendered guide for complete scoping, stability helpers,
 and error behavior.
 
-Multidimensional, nested, improper, data-driven, and specialized numerical
-models continue to use the explicit callback APIs.
+The implementation is iterated QAG/CQUAD rather than general multidimensional
+cubature, so cost grows quickly with dimension. Use explicit callback APIs for
+improper, data-driven, specialized, or true cubature integration.
