@@ -9,9 +9,10 @@ is prolate and `a > c` is oblate.
 | `a` | Equatorial semi-axis |
 | `c` | Polar semi-axis |
 
-The model provides the specific references `center` and `pole`, plus the
-`surface` reference distributed uniformly in the angular parameters `theta` and
-`phi`. Its surface amplitude uses a 2D ordered iterated integral, and its
+The model provides the specific references `center`, `north`, and `south`, plus
+the `surface` reference distributed uniformly in the angular parameters
+`theta` and `phi`. The legacy `pole` reference is an alias of `north`. Its
+surface amplitude uses a 2D ordered iterated integral, and its
 surface-to-surface phase uses a 3D ordered iterated integral. These are
 recursive QAG/CQUAD evaluations rather than general cubature.
 

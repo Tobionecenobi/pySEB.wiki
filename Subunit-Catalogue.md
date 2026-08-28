@@ -19,7 +19,7 @@ models.
 | [ThinDisk](Subunit-Thin-Disk) | `R` | `center` | `surface`, `rim` | Analytic |
 | [ThinSphericalShell](Subunit-Thin-Spherical-Shell) | `R` | `center` | `surface` | Analytic |
 | [SolidSphere](Subunit-Solid-Sphere) | `R` | `center` | `surface` | Analytic |
-| [Spheroid](Subunit-Spheroid) | `a`, `c` | `center`, `pole` | `surface` | Analytic |
+| [Spheroid](Subunit-Spheroid) | `a`, `c` | `center`, `pole`/`north`, `south` | `surface` | Analytic |
 | [SolidCylinder](Subunit-Solid-Cylinder) | `R`, `L` | `center` | `hull`, `ends`, `surface` | Analytic |
 | [SolidSphericalShell](Subunit-Solid-Spherical-Shell) | `Ri`, `Ro` | `center` | `surfacei`, `surfaceo`, `surface` | Analytic |
 | [Point](Subunit-Point) | — | `point` | — | Analytic, invisible |
