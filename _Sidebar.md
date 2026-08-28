@@ -9,6 +9,7 @@
 - **User Guides**
   - [Python User Guide](Python-User-Guide)
   - [C++ User Guide](Cpp-User-Guide)
+  - [World Import and Export](World-Import-and-Export)
   - [Inspecting Structures (C++)](Inspecting-Structures)
   - [Numerical Subunits](Numerical-Subunits)
   - [PDB Structures](PDB-Structures)

@@ -16,6 +16,18 @@ internal graph traversal and parser helpers.
 | `to_latex`, `to_python` | Export through the Python symbolic adapter. |
 | `evaluate_expression(...)` | Substitute parameters and evaluate an expression over q. |
 
+## Module-level world I/O
+
+| Function | Purpose |
+| --- | --- |
+| `load_world(path, model_files=[])` | Load, validate, and construct a `.pyseb-world.yaml` file. |
+| `save_world(world, path)` | Save a representable world to a `.pyseb-world.yaml` file. |
+| `world_from_yaml(yaml, model_files=[])` | Validate and construct a world from a YAML string. |
+| `world_to_yaml(world)` | Return the canonical YAML representation of a world. |
+
+See [World Import and Export](World-Import-and-Export) for the versioned schema,
+external model registration, CLI, and serialization limits.
+
 ## `World`
 
 ```python
@@ -68,6 +80,13 @@ parameter dictionary.
 | `getParamsq()` | Collected parameters including q. |
 | `getq(value=0)` / `q(value=0)` | Create a q parameter list. |
 
+### Import and export
+
+| Method | Purpose |
+| --- | --- |
+| `save(path)` | Save this world to a `.pyseb-world.yaml` file. |
+| `to_yaml()` | Return this world's canonical YAML representation. |
+
 ## `Expression`
 
 Expressions support arithmetic, powers, unary negation, substitution, numeric
@@ -105,5 +124,6 @@ phase factors, radius of gyration, and mean-square distances, plus
 ## Related pages
 
 - [Python User Guide](Python-User-Guide)
+- [World Import and Export](World-Import-and-Export)
 - [Symbolic Backends](Symbolic-Backends)
 - [Python Examples](Python-Examples)

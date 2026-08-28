@@ -14,6 +14,7 @@ and conversion to native SymPy expressions in Python.
 | Build my first two-subunit model | [Getting Started](Getting-Started) |
 | Follow task-based model tutorials | [Tutorial Overview](Tutorials) |
 | Understand worlds, graphs, subunits, and parameters | [Core Concepts](Core-Concepts) |
+| Save, share, or inspect a complete world | [World Import and Export](World-Import-and-Export) |
 | Learn names, tags, paths, and reference-point syntax | [Naming and Linking](Naming-and-Linking) |
 | Understand form factors, amplitudes, and phase factors | [Scattering Quantities](Scattering-Quantities) |
 | Install or build pySEB | [Build Guides](Build-Guides) |

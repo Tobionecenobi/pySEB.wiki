@@ -83,6 +83,13 @@ Direct numerical traversal is available through `EvaluateFormFactor`,
 | `getq(value)` / `q(value)` | Construct a q parameter list. |
 | `linspace` / `logspace` | Construct linear or logarithmic q grids. |
 
+## World import and export
+
+`WorldIO/WorldParser.hpp` exposes `LoadWorld`, `SaveWorld`, `WorldFromYaml`,
+and `WorldToYaml`. Lower-level functions parse, validate, serialize, and build
+`WorldDefinition` values. See [World Import and Export](World-Import-and-Export)
+for the schema, examples, external model files, and current scope.
+
 ## `sebsym::Expression`
 
 `Expression` supports arithmetic, substitution, numeric evaluation, elementary
@@ -105,6 +112,7 @@ model construction, derivation, and evaluation boundaries.
 ## Related pages
 
 - [C++ User Guide](Cpp-User-Guide)
+- [World Import and Export](World-Import-and-Export)
 - [Symbolic Backends](Symbolic-Backends)
 - [C++ Examples](Cpp-Examples)
 - [Inspecting Structures](Inspecting-Structures)

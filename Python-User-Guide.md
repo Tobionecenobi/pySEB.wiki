@@ -44,6 +44,25 @@ world.Add(star, "three_arm_star")
 
 Nested paths use colons. See [Naming and Linking](Naming-and-Linking).
 
+## Save and load a world
+
+Save the complete analytic topology to a versioned world file and reconstruct
+it later:
+
+```python
+world.save("model.pyseb-world.yaml")
+loaded = pyseb.load_world("model.pyseb-world.yaml")
+
+yaml_text = world.to_yaml()
+loaded_from_text = pyseb.world_from_yaml(yaml_text)
+```
+
+World files preserve subunits, tags, reusable graphs, structures, links, and
+roots. Evaluation parameter values remain separate. External file-defined
+models are supplied with the `model_files` argument when loading. See
+[World Import and Export](World-Import-and-Export) for the schema, command-line
+tools, canonical output, and current serialization scope.
+
 ## Obtain symbolic quantities
 
 ```python
@@ -129,6 +148,7 @@ parameter names and a finite scalar or array for numeric evaluation.
 ## Next steps
 
 - [Python API Reference](Python-API-Reference)
+- [World Import and Export](World-Import-and-Export)
 - [Symbolic Backends](Symbolic-Backends)
 - [Python Examples](Python-Examples)
 - [Getting Started](Getting-Started)
