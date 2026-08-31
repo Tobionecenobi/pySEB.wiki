@@ -93,6 +93,15 @@ release.
 - Add declarative expression primitives and bundled YAML-only subunits when
   they can be implemented portably and supported by analytic or numerical
   validation.
+- Extend the YAML visualization schema with shape-independent material
+  semantics for infinitely thin surfaces, filled solids, and finite-thickness
+  shells. Add named preview variants and material-aware cutaways so the same
+  mechanism can expose interiors and wall thicknesses for spheres, cylinders,
+  cones, ellipsoids, tubes, and future closed shapes. Have the OpenUSD exporter
+  clip supported geometry against preview planes and generate the exposed cut
+  faces or caps. Allow explicit YAML preview geometry when a complex shape
+  cannot be clipped and capped robustly, while keeping visualization-only
+  choices separate from scattering calculations and reference sampling.
 - Evaluate an optional multidimensional cubature backend for suitable
   fixed-domain integrals. Use the Spheroid's 2D surface-amplitude and 3D
   surface-to-surface integrals as initial benchmarks, then consider future
