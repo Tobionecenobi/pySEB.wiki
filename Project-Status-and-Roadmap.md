@@ -4,6 +4,10 @@ This page records pySEB's current direction and maintenance priorities. User
 workflows belong in the Pages tutorials, while stable concepts, APIs, build
 instructions, and development procedures belong in this wiki.
 
+The current stable release is `v0.3.0`. The capabilities below also reflect
+the tested documentation and visualization improvements on `main` after that
+release.
+
 ## Available now
 
 - Python installation through `pip install pyseb` in an isolated environment.
@@ -14,9 +18,57 @@ instructions, and development procedures belong in this wiki.
 - A YAML-only analytic subunit catalogue, including safe finite ordered
   iterated integrals, plus callback-defined numerical subunits, Debye sphere
   clouds, and PDB-derived atom clouds.
+- Versioned YAML import and export of complete analytic `World` structures,
+  including reusable nested structures, parameter-sharing tags, graph links,
+  canonical serialization, and external model registration.
+- Python and C++ world file APIs plus `pyseb-world validate` and
+  `pyseb-world inspect` command-line workflows.
+- Deterministic OpenUSD export of complete nested structures, with YAML-defined
+  curves, surfaces, random walks, fixed and distributed visualization
+  references, seeded layouts, and a readability-optimized layout mode.
 - Linux, macOS, and Windows build paths.
-- Executable Python tutorials and compiled C++ tutorial programs on GitHub
-  Pages.
+- Tested source distributions and Linux, macOS, and Windows wheels.
+- Executable Python tutorials, compiled C++ tutorial programs, and interactive
+  structure visualizations on GitHub Pages.
+
+## Completed milestones
+
+### Declarative analytic subunits
+
+- Added schema-validated `.pyseb.yaml` analytic models with automatic bundled
+  catalogue discovery and registration by canonical ID or short API name.
+- Migrated the bundled analytic catalogue to YAML where a portable declarative
+  definition is suitable.
+- Added reusable expressions, stable `sinc` and `jinc` primitives, Bessel,
+  Struve, Dawson, and related special functions.
+- Added safe named finite QAG/CQUAD integrals and ordered multidimensional
+  iterated integrals with portable, GiNaC, and SymPy symbolic representations.
+- Added schema, numerical, regression, normalization, and bundled-model
+  validation coverage.
+
+### World persistence and interchange
+
+- Added schema-versioned `.pyseb-world.yaml` serialization and reconstruction
+  for subunits, reusable structures, graph membership, links, roots, and
+  parameter-sharing tags.
+- Added canonical in-memory and file round trips in Python and C++, including
+  loading worlds that reference external YAML subunit models.
+- Added validation and inspection commands with actionable diagnostics.
+- Added tests and user documentation for schema validation, deep nesting,
+  canonical output, external models, and round-trip stability.
+
+### Structure visualization and executable documentation
+
+- Added deterministic OpenUSD export for analytic subunits, numerical clouds,
+  and complete nested structure hierarchies.
+- Added YAML visualization metadata for parametric curves and surfaces,
+  representative random walks, distributed-reference variants, styling, and
+  visual-only envelopes.
+- Added random and readability-optimized layouts that preserve linked
+  junctions while producing representative three-dimensional realizations.
+- Added maintained interactive galleries and end-to-end tutorials, including
+  custom YAML models, mixed structures, nested structures, and the Figure 13
+  star-chain hierarchy.
 
 ## Current direction
 
@@ -28,14 +80,19 @@ instructions, and development procedures belong in this wiki.
 - Maintain tested wheels and source-build instructions for supported desktop
   platforms.
 - Keep examples, bindings, public headers, and documentation synchronized.
+- Keep persisted worlds and their external model definitions portable and
+  diagnosable across Python and C++ workflows.
+- Keep visualization deterministic, representative of structure topology, and
+  explicitly separate from the orientationally averaged scattering model.
 
 ## Planned capabilities
 
-- Import and export complete `World` structures so models can be saved,
-  exchanged, and reconstructed.
-- Expand the executable recipe and validation galleries.
-- Expand the declarative expression primitives and validation gallery for new
-  YAML-only subunits.
+- Expand the executable recipe, structure visualization, and numerical
+  validation galleries with additional scientifically useful examples and
+  reference datasets.
+- Add declarative expression primitives and bundled YAML-only subunits when
+  they can be implemented portably and supported by analytic or numerical
+  validation.
 - Evaluate an optional multidimensional cubature backend for suitable
   fixed-domain integrals. Use the Spheroid's 2D surface-amplitude and 3D
   surface-to-surface integrals as initial benchmarks, then consider future
