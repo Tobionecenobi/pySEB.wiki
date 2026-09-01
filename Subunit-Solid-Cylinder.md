@@ -16,7 +16,9 @@ there is no direct model class.
 
 ## 4. Reference points
 
-Specific: `center`. Distributed: `hull`, `ends`, `surface`.
+Specific: `center`, `top`, `bottom`. The `top` and `bottom` references are the
+fixed centers of the end-cap disks at `(0, 0, L/2)` and `(0, 0, -L/2)`.
+Distributed: `hull`, `ends`, `surface`.
 
 ## 5. Scattering and size quantities
 
@@ -33,7 +35,7 @@ amplitudes, and phases are named CQUAD orientational integrals using stable
 
 ```python
 graph = world.Add("SolidCylinder", "cylinder")
-world.Link("GaussianPolymer", "chain.end1", "cylinder.ends#site")
+world.Link("GaussianPolymer", "chain.end1", "cylinder.top")
 world.Add(graph, "end_grafted_cylinder")
 ```
 
@@ -41,7 +43,7 @@ world.Add(graph, "end_grafted_cylinder")
 
 ```cpp
 GraphID graph = world.Add("SolidCylinder", "cylinder");
-world.Link("GaussianPolymer", "chain.end1", "cylinder.ends#site");
+world.Link("GaussianPolymer", "chain.end1", "cylinder.top");
 world.Add(graph, "end_grafted_cylinder");
 ```
 

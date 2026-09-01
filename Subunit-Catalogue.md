@@ -20,7 +20,7 @@ models.
 | [ThinSphericalShell](Subunit-Thin-Spherical-Shell) | `R` | `center` | `surface` | Analytic |
 | [SolidSphere](Subunit-Solid-Sphere) | `R` | `center` | `surface` | Analytic |
 | [Spheroid](Subunit-Spheroid) | `a`, `c` | `center`, `pole`/`north`, `south` | `surface` | Analytic |
-| [SolidCylinder](Subunit-Solid-Cylinder) | `R`, `L` | `center` | `hull`, `ends`, `surface` | Analytic |
+| [SolidCylinder](Subunit-Solid-Cylinder) | `R`, `L` | `center`, `top`, `bottom` | `hull`, `ends`, `surface` | Analytic |
 | [SolidSphericalShell](Subunit-Solid-Spherical-Shell) | `Ri`, `Ro` | `center` | `surfacei`, `surfaceo`, `surface` | Analytic |
 | [Point](Subunit-Point) | — | `point` | — | Analytic, invisible |
 | [DebyeSphereCloud](Subunit-Debye-Sphere-Cloud) | Coordinates, radii, beta values | `center` and user-defined names | — | Numerical object |
