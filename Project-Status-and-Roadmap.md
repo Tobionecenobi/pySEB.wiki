@@ -70,6 +70,23 @@ release.
   custom YAML models, mixed structures, nested structures, and the Figure 13
   star-chain hierarchy.
 
+### Atomic clouds and Python fitting integration
+
+- Added atomic SAXS clouds with excluded-solvent and optional hydration
+  contributions, including interference with linked analytical subunits.
+- Added the optional `pyseb.sasmodels` adapter and `pyseb[sasmodels]` extra.
+  Runtime evaluation supports analytical structures, numerical clouds, and
+  hybrids through the C++ engine; supported analytical expressions can also
+  use generated kernels.
+- Reused sasmodels for declared parameter distributions, resolution, and
+  explicitly enabled hard-sphere decoupling. Absolute scaling and interaction
+  support require the corresponding volume and amplitude information.
+- Added experimental AOT SANS fitting and a synthetic hydrated-hybrid fitting
+  example using SciPy. Keep model construction and particle scattering in
+  pySEB, measurement operations in sasmodels, and optimization and shared
+  parameter handling in fitting scripts. No SASAssembly layer or SasView GUI
+  integration is required for these workflows.
+
 ## Current direction
 
 - Keep Python installation straightforward for users with a standard Python 3
@@ -87,55 +104,78 @@ release.
 
 ## Planned capabilities
 
-- Explore a `SASAssembly` workflow layer inside the existing Python package
-  (proposed API: `from pyseb.sas import SASAssembly`). Compose a pySEB particle
-  model with size distributions, optional interparticle structure factors,
-  instrumental resolution, scale, background, and fitting. Preserve both mean
-  amplitude and mean squared amplitude for polydisperse interaction models;
-  apply resolution to the complete predicted scattering. Keep these optional
-  operations separate from subunit definitions and the C++ scattering core.
-  Let the workflow configure or fit hydration and solvent parameters, while
-  the pySEB particle model evaluates atomic scattering, excluded solvent, and
-  hydration contributions at the amplitude level. Include these contributions
-  before calculating interference with linked analytical subunits, preserving
-  cross terms in hybrid models. Support hydrated and unhydrated comparisons;
-  do not add hydration as a correction to the final intensity.
-  Use the real-SANS AOT tutorial to validate reusable components and their
-  zero-dispersity, no-interaction, and zero-resolution limits before promoting
-  its tutorial-specific implementation into a public API. This is a future
-  idea, not an implemented capability or a prerequisite for the tutorial.
-  The intended responsibilities are:
-  - **pySEB:** construct connected particle structures, evaluate their
-    scattering expressions and solvent-dependent amplitudes, and export
-    representative OpenUSD scenes.
-  - **SASAssembly:** manage experimental q, intensity, uncertainties, units,
-    fit ranges, and measured resolution; associate contrast conditions with
-    a shared structure; define shared and dataset-specific parameters,
-    constraints, scales, and backgrounds; compose population averaging,
-    interactions, and resolution; and run fitting with curve, residual,
-    bound, and convergence diagnostics. Save reproducible analysis
-    configurations containing model and data references, assumptions,
-    parameter values, and fitting settings. Add parameter uncertainty and
-    correlation analysis after the basic workflow is reliable.
-  Keep this a separation of responsibilities within one installable package,
-  not a requirement for two libraries. It lets the same particle model serve
-  multiple experiments without embedding measurement assumptions in subunits,
-  keeps fitting dependencies optional, and allows each numerical stage to be
-  validated independently. Start with the AOT tutorial's datasets, contrast
-  conditions, shared parameters, size averaging, optional interactions and
-  resolution, and fit diagnostics before expanding the workflow.
-  Before implementing overlapping infrastructure, evaluate integration with
-  existing tools: SasView's sasmodels/Bumps stack already provides model/data
-  experiments, fitting, polydispersity, structure factors, and resolution
-  handling; SASfit also supports analytical models and simultaneous fitting.
-  Assess whether pySEB can expose its connected analytical and atomic models
-  through an adapter, with SASAssembly providing a thin workflow interface.
-  Check amplitude-moment access, hybrid-model cross terms, normalization,
-  parameter sharing, optional dependencies, and licensing before choosing
-  reuse or new implementations. This is an integration investigation, not a
-  claim that those tools already accept pySEB models. References:
-  [SasView's Bumps interface](https://www.sasview.org/docs/dev/sasmodels-api/bumps_model.html)
-  and the [SASfit paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC4603274/).
+- Explore a three-dimensional density-grid numerical subunit for continuous,
+  spatially varying scattering contrast. Start with constructed voxel models
+  with explicitly defined density, solvent reference, and units, such as an
+  irregular core with a graded corona or nonuniform hydration. Possible later
+  inputs include simulation-derived material or solvent density grids and
+  experimental maps such as cryo-EM volumes from EMDB. Require a justified
+  conversion of experimental map values to SAXS or SANS contrast; arbitrary
+  map intensities are not automatically scattering-length densities. Account
+  for voxel volumes and finite voxel extent, and provide attachment-relative
+  amplitudes and inter-reference phase factors for use in connected hybrids.
+  Distinguish scattering from an averaged density map from scattering averaged
+  over simulation frames: the former generally loses fluctuation contributions.
+  Reuse the ensemble-subunit approach when the latter is required. Validate
+  grid-spacing convergence, normalization, contrast matching, and attachment
+  functions against analytical shapes and direct cloud calculations. This is
+  a proposed representation, not yet implemented.
+- Explore a rigid coordinate assembly as one numerical subunit: place
+  components using explicit translations and rotations, preserve their
+  relative orientations and all internal cross terms, and orientationally
+  average the complete assembly. Allow named attachment points so the rigid
+  assembly can participate in larger SEB structures under the usual
+  connection assumptions. Begin with transformed point or atomic clouds;
+  surface meshes are a possible additional input, not a prerequisite. For
+  mesh-derived scatterers, use area-weighted surface quadrature for an
+  infinitesimally thin scattering surface. A filled solid instead requires
+  volume-weighted interior sampling or a validated boundary-integral
+  formulation; surface points alone do not represent its uniform interior.
+  Finite-thickness shells likewise need their thickness and contrast accounted
+  for explicitly. Investigate reuse of numerical callbacks and cloud
+  machinery before adding a separate public API. Validate rigid-transform
+  invariance, interference between components, attachment functions, and
+  sampling convergence against simple analytical shapes and direct cloud
+  calculations. This is a proposed capability, not yet implemented.
+- Explore an ensemble numerical subunit in the C++ scattering core, exposed
+  through Python, for alternative conformations with normalized, non-negative
+  probabilities. Average each conformation's intensity, amplitudes relative
+  to attachment points, and phase factors between attachment points
+  independently. In particular, the averaged intensity is not generally the
+  square of an averaged amplitude. Do not merge mutually exclusive
+  conformations into one coordinate cloud: that introduces interference
+  between conformations that never coexist. Preserve hydration and internal
+  cross terms within each conformation before averaging. Support connecting
+  the ensemble to analytical or numerical subunits under SEB's existing
+  assumptions of independent conformational statistics and valid attachment
+  references. When motion is correlated across a connection, average the
+  complete coupled structure or represent the coupled parts together as one
+  numerical subunit rather than averaging them independently. Validate a
+  one-conformation limit and small weighted ensembles against explicit
+  complete-structure averages, including connected-model interference and
+  attachment phase factors. Keep conformational averaging in pySEB distinct
+  from population distributions, resolution, and fitting supplied by
+  sasmodels and user scripts. This is a proposed capability, not yet
+  implemented.
+- Investigate pair-distance histograms as an internal acceleration method for
+  numerical clouds and conformational ensembles, rather than requiring users
+  to construct a separate histogram subunit. Bin distances once and reuse
+  their weighted counts during repeated q-vector evaluations; averaging
+  per-conformation histograms can also reduce storage for simulation-derived
+  ensembles. Start with identical point scatterers or fixed, q-independent
+  scattering weights. Preserve self-scattering and pair-count normalization;
+  validate bin-width convergence against direct Debye sums over the intended
+  q range, and benchmark construction cost, memory, and repeated evaluation
+  before selecting an automatic acceleration path. A single geometric
+  histogram is insufficient for heterogeneous atomic form factors, excluded
+  solvent, and hydration: investigate separate component-pair histograms
+  only where their q-dependent weights can be factored correctly. Retain or
+  separately calculate attachment-relative amplitudes and inter-reference
+  phase factors for connected hybrids; an internal pair histogram alone
+  cannot supply their interference terms. Invalidate affected caches when
+  geometry or scattering assignments change, and retain direct evaluation
+  as a reference and fallback. This is a proposed optimization, not an
+  implemented capability.
 - Move the reusable tutorial `show_structure` and OpenUSD-to-Plotly adapter
   into an optional `pyseb.visualization` module. Provide a `structure_figure`
   API accepting a world, structure name, parameters, and export options, and
