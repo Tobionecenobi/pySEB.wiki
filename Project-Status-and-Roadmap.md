@@ -87,6 +87,65 @@ release.
 
 ## Planned capabilities
 
+- Explore a `SASAssembly` workflow layer inside the existing Python package
+  (proposed API: `from pyseb.sas import SASAssembly`). Compose a pySEB particle
+  model with size distributions, optional interparticle structure factors,
+  instrumental resolution, scale, background, and fitting. Preserve both mean
+  amplitude and mean squared amplitude for polydisperse interaction models;
+  apply resolution to the complete predicted scattering. Keep these optional
+  operations separate from subunit definitions and the C++ scattering core.
+  Let the workflow configure or fit hydration and solvent parameters, while
+  the pySEB particle model evaluates atomic scattering, excluded solvent, and
+  hydration contributions at the amplitude level. Include these contributions
+  before calculating interference with linked analytical subunits, preserving
+  cross terms in hybrid models. Support hydrated and unhydrated comparisons;
+  do not add hydration as a correction to the final intensity.
+  Use the real-SANS AOT tutorial to validate reusable components and their
+  zero-dispersity, no-interaction, and zero-resolution limits before promoting
+  its tutorial-specific implementation into a public API. This is a future
+  idea, not an implemented capability or a prerequisite for the tutorial.
+  The intended responsibilities are:
+  - **pySEB:** construct connected particle structures, evaluate their
+    scattering expressions and solvent-dependent amplitudes, and export
+    representative OpenUSD scenes.
+  - **SASAssembly:** manage experimental q, intensity, uncertainties, units,
+    fit ranges, and measured resolution; associate contrast conditions with
+    a shared structure; define shared and dataset-specific parameters,
+    constraints, scales, and backgrounds; compose population averaging,
+    interactions, and resolution; and run fitting with curve, residual,
+    bound, and convergence diagnostics. Save reproducible analysis
+    configurations containing model and data references, assumptions,
+    parameter values, and fitting settings. Add parameter uncertainty and
+    correlation analysis after the basic workflow is reliable.
+  Keep this a separation of responsibilities within one installable package,
+  not a requirement for two libraries. It lets the same particle model serve
+  multiple experiments without embedding measurement assumptions in subunits,
+  keeps fitting dependencies optional, and allows each numerical stage to be
+  validated independently. Start with the AOT tutorial's datasets, contrast
+  conditions, shared parameters, size averaging, optional interactions and
+  resolution, and fit diagnostics before expanding the workflow.
+  Before implementing overlapping infrastructure, evaluate integration with
+  existing tools: SasView's sasmodels/Bumps stack already provides model/data
+  experiments, fitting, polydispersity, structure factors, and resolution
+  handling; SASfit also supports analytical models and simultaneous fitting.
+  Assess whether pySEB can expose its connected analytical and atomic models
+  through an adapter, with SASAssembly providing a thin workflow interface.
+  Check amplitude-moment access, hybrid-model cross terms, normalization,
+  parameter sharing, optional dependencies, and licensing before choosing
+  reuse or new implementations. This is an integration investigation, not a
+  claim that those tools already accept pySEB models. References:
+  [SasView's Bumps interface](https://www.sasview.org/docs/dev/sasmodels-api/bumps_model.html)
+  and the [SASfit paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC4603274/).
+- Move the reusable tutorial `show_structure` and OpenUSD-to-Plotly adapter
+  into an optional `pyseb.visualization` module. Provide a `structure_figure`
+  API accepting a world, structure name, parameters, and export options, and
+  returning a Plotly figure for customization and display. Keep `plotly` and
+  `usd-core` behind a `pyseb[visualization]` installation extra with lazy
+  imports and actionable missing-dependency errors, so ordinary imports and
+  scattering calculations do not require them. Keep sample-specific colors,
+  structure names, and layout choices in tutorials; migrate existing display
+  helpers to the shared API and test both installed and absent optional
+  dependencies.
 - Expand the executable recipe, structure visualization, and numerical
   validation galleries with additional scientifically useful examples and
   reference datasets.
