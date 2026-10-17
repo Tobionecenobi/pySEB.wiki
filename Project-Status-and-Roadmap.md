@@ -26,6 +26,10 @@ release.
 - Deterministic OpenUSD export of complete nested structures, with YAML-defined
   curves, surfaces, random walks, fixed and distributed visualization
   references, seeded layouts, and a readability-optimized layout mode.
+- One-call interactive 3D display with `pyseb.visualize`, customizable Plotly
+  figures with `pyseb.structure_figure`, and a shared OpenUSD adapter in
+  `pyseb.visualization`. Install viewer dependencies with `pyseb[visualization]`;
+  ordinary imports and scattering calculations do not require them.
 - Linux, macOS, and Windows build paths.
 - Tested source distributions and Linux, macOS, and Windows wheels.
 - Executable Python tutorials, compiled C++ tutorial programs, and interactive
@@ -176,16 +180,6 @@ release.
   geometry or scattering assignments change, and retain direct evaluation
   as a reference and fallback. This is a proposed optimization, not an
   implemented capability.
-- Move the reusable tutorial `show_structure` and OpenUSD-to-Plotly adapter
-  into an optional `pyseb.visualization` module. Provide a `structure_figure`
-  API accepting a world, structure name, parameters, and export options, and
-  returning a Plotly figure for customization and display. Keep `plotly` and
-  `usd-core` behind a `pyseb[visualization]` installation extra with lazy
-  imports and actionable missing-dependency errors, so ordinary imports and
-  scattering calculations do not require them. Keep sample-specific colors,
-  structure names, and layout choices in tutorials; migrate existing display
-  helpers to the shared API and test both installed and absent optional
-  dependencies.
 - Expand the executable recipe, structure visualization, and numerical
   validation galleries with additional scientifically useful examples and
   reference datasets.
