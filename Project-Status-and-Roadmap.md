@@ -30,6 +30,9 @@ release.
   figures with `pyseb.structure_figure`, and a shared OpenUSD adapter in
   `pyseb.visualization`. Install viewer dependencies with `pyseb[visualization]`;
   ordinary imports and scattering calculations do not require them.
+- In-frame viewer controls for nested groups and individual subunits, model
+  and unfolded views, scattering-based opacity, and alternating colors along
+  actual subunit connections. Controls also work in standalone HTML exports.
 - Linux, macOS, and Windows build paths.
 - Tested source distributions and Linux, macOS, and Windows wheels.
 - Executable Python tutorials, compiled C++ tutorial programs, and interactive
@@ -70,6 +73,22 @@ release.
   visual-only envelopes.
 - Added random and readability-optimized layouts that preserve linked
   junctions while producing representative three-dimensional realizations.
+- Added hierarchical visibility, color, and opacity controls for complete
+  structures, nested groups, and individual subunits, plus reference-point
+  visibility and camera and style resets.
+- Added switching between prepared model and unfolded views while preserving
+  the camera and styling. The unfolded view reduces overlap for readability;
+  it does not introduce excluded-volume physics or change the scattering model.
+- Added optional opacity weighting by normalized absolute scattering length
+  `|β|` or contrast density `|β| / V`, using supported geometric material volumes
+  or explicitly supplied volumes. Subunits without the required data retain
+  their manual opacity.
+- Added two customizable alternating colors based on actual subunit links to
+  distinguish neighboring blocks along chains and branches. Turning the option
+  off restores manual colors; two colors cannot distinguish every neighbor in
+  an odd connection cycle.
+- Added interactive controls in standalone HTML exports, including prepared
+  realization switching without a running Python kernel or server.
 - Added maintained interactive galleries and end-to-end tutorials, including
   custom YAML models, mixed structures, nested structures, and the Figure 13
   star-chain hierarchy.
