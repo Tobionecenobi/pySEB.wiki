@@ -5,6 +5,11 @@
 `DebyeSphereCloud` evaluates numerical Debye scattering from finite spheres at
 Cartesian coordinates.
 
+Radius zero gives a point scatterer. Coordinates and fixed beta values do not
+automatically include atomic X-ray factors or hydration. See
+[Point Clouds and Hydration](Point-Clouds-and-Hydration) for those choices and
+the distinction between scatterers and reference points.
+
 ## 2. API names
 
 Python and C++ class: `DebyeSphereCloud`. Construct an object and pass it to

@@ -4,6 +4,10 @@ pySEB can parse PDB atom records, assign radius and beta values, convert the
 atoms into a `DebyeSphereCloud`, and combine that numerical cloud with analytic
 subunits.
 
+For atomic SAXS weights, displaced solvent, and hydration shells, see
+[Point Clouds and Hydration](Point-Clouds-and-Hydration). The simple profile
+below assigns fixed weights; it does not automatically add these solvent terms.
+
 ## Pipeline
 
 ```text

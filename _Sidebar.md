@@ -13,6 +13,7 @@
   - [Inspecting Structures (C++)](Inspecting-Structures)
   - [Numerical Subunits](Numerical-Subunits)
   - [PDB Structures](PDB-Structures)
+  - [Point Clouds and Hydration](Point-Clouds-and-Hydration)
 - **Tutorials**
   - [Tutorial Overview](Tutorials)
   - [Diblock Copolymer](https://tobionecenobi.github.io/pySEB/tutorials/diblock-copolymer.html)
