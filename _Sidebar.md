@@ -20,7 +20,6 @@
   - [Sphere–Polymer Micelle](https://tobionecenobi.github.io/pySEB/tutorials/micelle.html)
   - [Nested Structures](https://tobionecenobi.github.io/pySEB/tutorials/nested-structures.html)
   - [Random-Walk Rod Chain](https://tobionecenobi.github.io/pySEB/tutorials/random-walk-rods.html)
-  - [Parameter Sweeps](https://tobionecenobi.github.io/pySEB/tutorials/parameter-sweeps.html)
   - [PDB with a Polymer](https://tobionecenobi.github.io/pySEB/tutorials/pdb-polymer.html)
 - **Reference**
   - [Subunit Catalogue](Subunit-Catalogue)
