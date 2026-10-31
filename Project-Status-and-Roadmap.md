@@ -214,6 +214,18 @@ release.
   faces or caps. Allow explicit YAML preview geometry when a complex shape
   cannot be clipped and capped robustly, while keeping visualization-only
   choices separate from scattering calculations and reference sampling.
+- Add optional evaluation-time integration overrides in the C++ and Python
+  APIs while retaining read-only model metadata and definition settings as
+  defaults. Allow callers to select QAG/CQUAD and adjust absolute and relative
+  tolerances, workspace size, and QAG rule, with per-integral overrides where
+  needed. Define precedence between definition defaults, per-integral settings,
+  and evaluation overrides; apply overrides only to the requested evaluation
+  without mutating the loaded definition. Invalidate or distinguish affected
+  cached results when effective settings change, validate unsupported options,
+  and make effective settings inspectable for reproducibility. Add tests for
+  override scope and cache correctness, plus a worked tutorial comparing
+  methods, tolerance refinement, convergence, and fitting cost without editing
+  or reloading model files.
 - Evaluate an optional multidimensional cubature backend for suitable
   fixed-domain integrals. Use the Spheroid's 2D surface-amplitude and 3D
   surface-to-surface integrals as initial benchmarks, then consider future
