@@ -44,7 +44,7 @@ Specific reference points denote fixed locations. Examples include:
 - `GaussianPolymer.end1`, `end2`, and `middle`
 - `ThinRod.end1`, `end2`, and `middle`
 - geometric `center` references
-- `Point.point`
+- `Point.point` or `InvisiblePoint.point`
 
 A specific reference can be linked directly without an anchor suffix.
 

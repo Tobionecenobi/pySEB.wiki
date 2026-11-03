@@ -77,7 +77,9 @@ constructors (`pyseb.Point()`, `pyseb.GaussianPolymer()`, `new Point()`, and
 `ThinSphericalShell`, `SolidSphere`, `SolidSphericalShell`, `ThinDisk`, and
 `SolidCylinder` were migrated the same way; their direct constructors were
 removed too. Migrate direct
-construction to `World.Add("Point", ...)`, `World.Add("GaussianPolymer", ...)`,
+construction to `World.Add("InvisiblePoint", ...)` for an old invisible junction,
+or `World.Add("Point", ...)` for a scattering site, and
+`World.Add("GaussianPolymer", ...)`,
 or the corresponding canonical IDs. Existing executable, callback, integrated,
 and coordinate-cloud model classes remain available.
 

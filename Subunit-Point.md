@@ -1,54 +1,37 @@
 # Point
 
-## 1. Purpose and geometry
-
-`Point` is an invisible zero-size connector useful as the center of a star or
-as a structural junction.
-
-## 2. API names
-
-Python class and C++ class/type string: `Point`.
-
-## 3. Parameters
-
-Point has no structural parameters and is assigned zero excess scattering
-length.
-
-## 4. Reference points
-
-Specific: `point`. There are no distributed reference types.
-
-## 5. Scattering and size quantities
-
-Its form factor and amplitude are zero, its self phase factor is one, and all
-size quantities are zero. Points are omitted from subunit and pair counts.
-
-## 6. Variables and equations
-
-`F(q)=0`, `A(q)=0`, and `Psi(q)=1`; a point introduces no distance or scattering.
-
-## 7. Python example
+`Point` is an ideal zero-size scatterer with an adjustable excess scattering
+length `beta`. Its normalized form factor and attachment amplitude are one,
+its self phase factor is one, and all internal mean-square distances are zero.
+It counts as one scattering subunit. Its unnormalized intensity is `beta²`;
+its unnormalized attachment amplitude is `beta`.
 
 ```python
-graph = world.Add("Point", "core")
-world.Link("GaussianPolymer", "arm1.end1", "core.point", "arm")
-world.Link("GaussianPolymer", "arm2.end1", "core.point", "arm")
-world.Add(graph, "two_arm_star")
+world.Add("Point", "site")
+parameters = {"beta_site": 2.0}
+world.EvaluateFormFactorUnnormalized("site", parameters, 0.5)  # 4.0
 ```
 
-## 8. C++ example
+The Python and C++ type strings are `Point` and `pyseb/Point`. The only
+attachment reference is `point`; there are no structural parameters.
 
-```cpp
-GraphID graph = world.Add("Point", "core");
-world.Link("GaussianPolymer", "arm1.end1", "core.point", "arm");
-world.Add(graph, "star");
-```
+## Migration from the invisible Point
 
-## 9. Validation
+Previously, `Point` meant a non-scattering connector. That behavior is now named
+[`InvisiblePoint`](Subunit-Invisible-Point). Update old scripts that use a
+point only as a junction to `World.Add("InvisiblePoint", ...)` or
+`World.Link("InvisiblePoint", ...)`. The `.point` reference name stays the same.
 
-Point behavior is exercised by star construction examples and the core test
-suite.
+In existing world YAML files, replace `model: pyseb/Point` with
+`model: pyseb/InvisiblePoint` for those connectors. World files do not record
+the model version, so the old model ID cannot distinguish the old behavior
+automatically. Merely changing the installed catalogue can otherwise change
+the meaning of that ID. The scattering Point uses model version `1.0.0`.
 
-## 10. Literature and examples
+Use `Point` when a site should contribute scattering, and supply its `beta`
+just as for other scattering subunits. Setting beta to zero removes its
+scattering contribution, but it still counts as a scattering subunit; use
+`InvisiblePoint` when the junction should also be excluded from counts.
 
-See the [star C++ example](https://github.com/Tobionecenobi/pySEB/blob/main/Examples/Star.cpp).
+Validation covers a single point, signed scattering lengths, two-point
+interference, agreement with a zero-radius cloud, and the pyPRISM chain example.

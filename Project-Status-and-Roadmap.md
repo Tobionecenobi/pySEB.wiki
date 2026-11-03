@@ -129,9 +129,13 @@ release.
 
 - Explore an optional pyPRISM adapter so SEB molecular architectures can supply
   intramolecular site correlations for calculations of intermolecular
-  correlations and finite-concentration scattering. Start with a small,
-  validated prototype using existing SEB expressions before deciding whether
-  the C++ core needs any additional functionality. Treat site definitions,
+  correlations and finite-concentration scattering. An initial prototype in
+  `Examples/pyprism_seb.py` uses existing SEB functionality to supply discrete
+  freely jointed chain correlations and validates the solved result against
+  pyPRISM's built-in chain model and the dilute limit. Run instructions are in
+  `Examples/pyprism_seb.md`. A general adapter and multi-site-type support remain
+  proposed work; establish any actual API gaps before changing the C++ core.
+  Treat site definitions,
   normalization, and the conversion from continuous scattering models to
   discrete interaction sites as explicit modeling choices.
 - Explore a three-dimensional density-grid numerical subunit for continuous,

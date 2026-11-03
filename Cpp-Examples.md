@@ -91,7 +91,7 @@ int main()
     sebsym::set_backend("portable");
 
     World world("example");
-    GraphID graph = world.Add("Point", "center");
+    GraphID graph = world.Add("InvisiblePoint", "center");
     world.Link("GaussianPolymer", "arm1.end1", "center.point", "arm");
     world.Link("GaussianPolymer", "arm2.end1", "center.point", "arm");
     world.Add(graph, "star");
