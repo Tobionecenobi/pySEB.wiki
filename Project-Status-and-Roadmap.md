@@ -127,6 +127,13 @@ release.
 
 ## Planned capabilities
 
+- Explore an optional pyPRISM adapter so SEB molecular architectures can supply
+  intramolecular site correlations for calculations of intermolecular
+  correlations and finite-concentration scattering. Start with a small,
+  validated prototype using existing SEB expressions before deciding whether
+  the C++ core needs any additional functionality. Treat site definitions,
+  normalization, and the conversion from continuous scattering models to
+  discrete interaction sites as explicit modeling choices.
 - Explore a three-dimensional density-grid numerical subunit for continuous,
   spatially varying scattering contrast. Start with constructed voxel models
   with explicitly defined density, solvent reference, and units, such as an
