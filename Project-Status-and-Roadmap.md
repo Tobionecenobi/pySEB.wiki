@@ -133,8 +133,12 @@ release.
   `Examples/pyprism_seb.py` uses existing SEB functionality to supply discrete
   freely jointed chain correlations and validates the solved result against
   pyPRISM's built-in chain model and the dilute limit. Run instructions are in
-  `Examples/pyprism_seb.md`. A general adapter and multi-site-type support remain
-  proposed work; establish any actual API gaps before changing the C++ core.
+  `Examples/pyprism_seb.md`. A second prototype, `Examples/pyprism_diblock.py`,
+  extracts AA, AB, and BB correlations from two connected Gaussian polymers
+  for a continuous-chain calculation with soft repulsion. Its tests cover
+  partial normalization, contrast recombination, the dilute limit, and grid
+  refinement. A general adapter remains proposed work; establish any actual
+  API gaps before changing the C++ core.
   Treat site definitions,
   normalization, and the conversion from continuous scattering models to
   discrete interaction sites as explicit modeling choices.
