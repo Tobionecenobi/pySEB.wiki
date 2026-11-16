@@ -48,4 +48,4 @@ cover the form factor, amplitudes, and phase factors.
 ## 10. Literature and examples
 
 The implementation cites Debye's chain form factor and Hammouda's amplitude.
-See [diblock evaluation](https://github.com/Tobionecenobi/pySEB/blob/main/pyseb/examples/python/diblock_evaluation.py).
+See [diblock evaluation](https://github.com/Tobionecenobi/pySEB/blob/main/Examples/python/diblock_evaluation.py).

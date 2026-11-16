@@ -144,7 +144,7 @@ Run the Python smoke tests:
 
 ```bash
 PYTHONPATH="$PWD/build-python/pyseb:$PWD" \
-  python -m unittest discover -s pyseb/tests/python
+  python -m unittest discover -s Tests/python
 ```
 
 ## Next steps

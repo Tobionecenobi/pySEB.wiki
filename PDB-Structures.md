@@ -113,7 +113,7 @@ coordinate units.
 
 ## Next steps
 
-- [Crambin form-factor example](https://github.com/Tobionecenobi/pySEB/blob/main/pyseb/examples/python/crambin_form_factor.py)
-- [Mixed Crambin/polymer example](https://github.com/Tobionecenobi/pySEB/blob/main/pyseb/examples/python/crambin_polymer_form_factor.py)
+- [Crambin form-factor example](https://github.com/Tobionecenobi/pySEB/blob/main/Examples/python/crambin_form_factor.py)
+- [Mixed Crambin/polymer example](https://github.com/Tobionecenobi/pySEB/blob/main/Examples/python/crambin_polymer_form_factor.py)
 - [Numerical Subunits](Numerical-Subunits)
 - [Debye Sphere Cloud](Subunit-Debye-Sphere-Cloud)

@@ -36,3 +36,10 @@ Use either the canonical ID or API name:
 world.Add("pyseb/Spheroid", "spheroid")
 world.Add("Spheroid", "spheroid")
 ```
+
+## Derivation
+
+The [worked SymPy derivation](https://github.com/Tobionecenobi/pySEB/blob/main/docs/derivations/spheroid/spheroid.qmd)
+covers the volume and surface scattering terms and small-q moments.
+See the [reference-name mapping](https://github.com/Tobionecenobi/pySEB/blob/main/docs/derivations/spheroid/README.md)
+for the subset exposed by the current YAML model.

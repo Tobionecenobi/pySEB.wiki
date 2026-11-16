@@ -64,7 +64,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e .
-python -m unittest discover -s pyseb/tests/python
+python -m unittest discover -s Tests/python
 ```
 
 Documentation changes should render without errors:

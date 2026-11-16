@@ -38,7 +38,7 @@ ctest --test-dir Tests/build-ninja --output-on-failure
 ```bash
 make python
 PYTHONPATH="$PWD/build-python/pyseb:$PWD" \
-  python -m unittest discover -s pyseb/tests/python
+  python -m unittest discover -s Tests/python
 ```
 
 ## Sampling validation

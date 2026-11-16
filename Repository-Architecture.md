@@ -9,11 +9,15 @@ backend integrations, Python bindings, examples, and tests.
 seb/                    C++ graph, World API, subunits, PDB and numerical core
 seb-symbolic/           Portable expression abstraction and backend registry
 seb-symbolic-ginac/     Optional GiNaC implementation
-pyseb/                  Python package, pybind11 bindings, adapters, examples
-Examples/               C++ examples and sampled validation data
-Tests/                  GoogleTest/CTest suites
-docs/                   Repository design and Python notes
+pyseb/                  Python package, pybind11 bindings, and adapters
+Examples/               C++ examples, Python examples in python/, and validation data
+Tests/                  C++ GoogleTest/CTest suites and Python unittest suite in python/
+docs/                   Website, guides, and derivations in derivations/
 ```
+
+`models/` contains executable model definitions. Their mathematical derivations
+and Mathematica notebooks/PDFs live in `docs/derivations/`. Sampling validation
+programs live in `Tests/sampling/`, with existing curves in `Tests/data/sampling/`.
 
 ## `seb`
 

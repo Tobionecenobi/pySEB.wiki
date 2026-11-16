@@ -55,6 +55,6 @@ cover multiple amplitudes and phase-factor pairs.
 ## 10. Literature and examples
 
 See the
-[symbolic-integral example](https://github.com/Tobionecenobi/pySEB/blob/main/pyseb/examples/python/symbolic_integral.py)
+[symbolic-integral example](https://github.com/Tobionecenobi/pySEB/blob/main/Examples/python/symbolic_integral.py)
 and
 [`models/SolidCylinder.pyseb.yaml`](https://github.com/Tobionecenobi/pySEB/blob/main/models/SolidCylinder.pyseb.yaml).

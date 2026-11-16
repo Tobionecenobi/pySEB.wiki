@@ -50,4 +50,4 @@ cover the form factor, amplitudes, and phase factors.
 ## 10. Literature and examples
 
 The implementation cites Rayleigh's sphere amplitude. See the
-[micelle Python example](https://github.com/Tobionecenobi/pySEB/blob/main/pyseb/examples/python/micelle_evaluation.py).
+[micelle Python example](https://github.com/Tobionecenobi/pySEB/blob/main/Examples/python/micelle_evaluation.py).

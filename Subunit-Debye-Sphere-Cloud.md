@@ -64,5 +64,5 @@ The Python smoke tests compare cloud quantities with direct Debye calculations.
 
 ## 10. Literature and examples
 
-See the [Debye cloud example](https://github.com/Tobionecenobi/pySEB/blob/main/pyseb/examples/python/debye_sphere_cloud.py)
+See the [Debye cloud example](https://github.com/Tobionecenobi/pySEB/blob/main/Examples/python/debye_sphere_cloud.py)
 and the PDB-based Crambin examples.
